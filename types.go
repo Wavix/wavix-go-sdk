@@ -17023,14 +17023,14 @@ func (w *WhatsAppInboundAudioContent) String() string {
 	return fmt.Sprintf("%#v", w)
 }
 
-// A tap on a quick reply button. Returned in `content.button_reply` of a `whatsapp.message.received` event.
+// A tap on a quick reply button, returned in `content.button_reply` of a `whatsapp.message.received` event. For a carousel card the `id` is `card-<k>-button-<j>`: the card, then the button among all the card's buttons, link buttons included, both from 1, such as `card-2-button-1`.
 var (
 	whatsAppInboundButtonReplyFieldID    = big.NewInt(1 << 0)
 	whatsAppInboundButtonReplyFieldTitle = big.NewInt(1 << 1)
 )
 
 type WhatsAppInboundButtonReply struct {
-	// ID of the button you set when you sent the message, such as the `parameter` of a `quick_reply` template button or the `id` of a button in `content.buttons`. Match on it, not on `title`.
+	// ID of the tapped button: the `id` or `parameter` you sent, or `card-<k>-button-<j>` for a carousel card's quick reply. Match on it, not on `title`.
 	ID string `json:"id" url:"id"`
 	// Label of the button the contact tapped.
 	Title string `json:"title" url:"title"`
@@ -18741,7 +18741,7 @@ type WhatsAppInboundMessageContent struct {
 	// - `location` — A location the person who sent the message shared. Its coordinates aren't returned yet.
 	// - `contacts` — One or more contact cards. Its details aren't returned yet.
 	// - `reaction` — An emoji reaction to a message. The emoji isn't returned yet.
-	// - `button_reply` — The person who sent the message tapped a button. The button isn't returned yet.
+	// - `button_reply` — The person who sent the message tapped a button. The button isn't returned yet. The `whatsapp.message.received` event carries it in `content.button_reply`.
 	// - `list_reply` — The person who sent the message picked an item from a list. The item isn't returned yet.
 	// - `flow_response` — The person who sent the message submitted a WhatsApp Flow. The answers aren't returned yet.
 	// - `unsupported` — Any other kind of message.
@@ -18899,7 +18899,7 @@ func (w *WhatsAppInboundMessageContent) String() string {
 // - `location` — A location the person who sent the message shared. Its coordinates aren't returned yet.
 // - `contacts` — One or more contact cards. Its details aren't returned yet.
 // - `reaction` — An emoji reaction to a message. The emoji isn't returned yet.
-// - `button_reply` — The person who sent the message tapped a button. The button isn't returned yet.
+// - `button_reply` — The person who sent the message tapped a button. The button isn't returned yet. The `whatsapp.message.received` event carries it in `content.button_reply`.
 // - `list_reply` — The person who sent the message picked an item from a list. The item isn't returned yet.
 // - `flow_response` — The person who sent the message submitted a WhatsApp Flow. The answers aren't returned yet.
 // - `unsupported` — Any other kind of message.
@@ -24818,7 +24818,7 @@ var (
 )
 
 type WhatsAppSendTemplateCarousel struct {
-	// The cards of the carousel.
+	// The cards of the carousel. A quick reply tap returns `card-<k>-button-<j>` in `content.button_reply.id`: card, then button among all of the card's buttons, both from 1.
 	Cards []*WhatsAppSendTemplateCarouselCardsItem `json:"cards" url:"cards"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -24905,7 +24905,7 @@ var (
 )
 
 type WhatsAppSendTemplateCarouselCardsItem struct {
-	// HTTPS link to the card's image or video, matching the format of the template's card header. A video must be an MP4.
+	// HTTPS link to the card's image (JPG or PNG, up to 5 MB) or video (MP4, up to 16 MB), matching the template's card header. WhatsApp checks the file when the message is sent.
 	MediaURL string `json:"media_url" url:"media_url"`
 	// Values substituted into the card body's `{{n}}` placeholders, in order.
 	Placeholders []string `json:"placeholders,omitempty" url:"placeholders,omitempty"`
