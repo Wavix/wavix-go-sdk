@@ -2521,7 +2521,7 @@ client.Cdrs.Get(
 </dl>
 </details>
 
-<details><summary><code>client.Cdrs.ListAll() -> string</code></summary>
+<details><summary><code>client.Cdrs.ListAll() -> v3.Cdr</code></summary>
 <dl>
 <dd>
 
@@ -6896,7 +6896,7 @@ client.SmsAndMms.Messages.Get(
 </dl>
 </details>
 
-<details><summary><code>client.SmsAndMms.Messages.ListAll() -> string</code></summary>
+<details><summary><code>client.SmsAndMms.Messages.ListAll() -> v3.Message</code></summary>
 <dl>
 <dd>
 

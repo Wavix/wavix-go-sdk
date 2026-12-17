@@ -4,6 +4,7 @@ package client
 
 import (
 	context "context"
+	http "net/http"
 
 	v3 "github.com/wavix/wavix-go-sdk/v3"
 	transcription "github.com/wavix/wavix-go-sdk/v3/cdrs/transcription"
@@ -127,14 +128,39 @@ func (c *Client) ListAll(
 	ctx context.Context,
 	request *v3.ListAllCdrsRequest,
 	opts ...option.RequestOption,
-) (string, error) {
-	response, err := c.WithRawResponse.ListAll(
-		ctx,
-		request,
-		opts...,
+) (*core.Stream[v3.Cdr], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		c.baseURL,
+		"https://api.wavix.com",
 	)
+	endpointURL := baseURL + "/v1/cdrs/all"
+	queryParams, err := internal.QueryValues(request)
 	if err != nil {
-		return "", err
+		return nil, err
 	}
-	return response.Body, nil
+	if len(queryParams) > 0 {
+		endpointURL += "?" + queryParams.Encode()
+	}
+	headers := internal.MergeHeaders(
+		c.options.ToHeader(),
+		options.ToHeader(),
+	)
+	streamer := internal.NewStreamer[v3.Cdr](c.caller)
+	return streamer.Stream(
+		ctx,
+		&internal.StreamParams{
+			URL:             endpointURL,
+			Method:          http.MethodGet,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			DisableRetries:  options.DisableRetries,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			MaxBufSize:      options.MaxBufSize,
+			ErrorDecoder:    internal.NewErrorDecoder(v3.ErrorCodes),
+		},
+	)
 }
