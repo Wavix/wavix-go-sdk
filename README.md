@@ -137,15 +137,15 @@ them so that your application doesn't ignore unexpected failures.
 
 ## Pagination
 
-List operations use automatic page-number pagination.
+A list method returns one page of records and a `pagination` object with
+`current_page`, `per_page`, `total`, and `total_pages`. To get the next page,
+call the method again with the same filters and `page` set to
+`current_page + 1`. Repeat until `current_page` equals `total_pages`.
 
-The Wavix APIs support these pagination parameters:
+The Wavix API supports these pagination parameters:
 
 - `page`: Specifies the page to retrieve.
-- `per_page`: Specifies the number of items per page. The default is `25`.
-  The minimum is `1`, and the maximum is `100`.
-
-Paginated responses include the raw HTTP response in the page object.
+- `per_page`: Specifies the number of items per page.
 
 ## Rate limits and retries
 
@@ -238,8 +238,7 @@ response, err := client.SmsAndMms.Messages.Send(
 ### Access raw response data
 
 Use `WithRawResponse` to access the status code, headers, and other raw HTTP
-response data. Paginated endpoints include this data automatically in the
-page response object.
+response data.
 
 ```go
 response, err := client.SmsAndMms.Messages.WithRawResponse.Send(...)
