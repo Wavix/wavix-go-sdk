@@ -93,7 +93,7 @@ func TestSettersSipTrunkCreateRequest(t *testing.T) {
 
 	t.Run("SetCostLimit", func(t *testing.T) {
 		obj := &SipTrunkCreateRequest{}
-		var fernTestValueCostLimit *bool
+		var fernTestValueCostLimit bool
 		obj.SetCostLimit(fernTestValueCostLimit)
 		assert.Equal(t, fernTestValueCostLimit, obj.CostLimit)
 		assert.NotNil(t, obj.explicitFields)
@@ -504,7 +504,7 @@ func TestSettersMarkExplicitSipTrunkCreateRequest(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SipTrunkCreateRequest{}
-		var fernTestValueCostLimit *bool
+		var fernTestValueCostLimit bool
 
 		// Act
 		obj.SetCostLimit(fernTestValueCostLimit)

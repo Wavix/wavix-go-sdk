@@ -119,6 +119,7 @@ func TestSipTrunksCreateWithWireMock(
 		IPRestrict:             false,
 		DidinfoEnabled:         true,
 		CallRestrict:           true,
+		CostLimit:              true,
 		ChannelsRestrict:       false,
 		RewriteEnabled:         true,
 		TranscriptionEnabled:   true,

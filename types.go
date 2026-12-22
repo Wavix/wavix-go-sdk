@@ -3882,7 +3882,7 @@ type Message struct {
 	From string `json:"from" url:"from"`
 	// Recipient phone number.
 	To string `json:"to" url:"to"`
-	// Carrier fees for the message in USD.
+	// Carrier fees for the message in USD. For outbound messages, `0.0` until the message is sent. For SMS to some US carriers, the fees can increase when the delivery receipt arrives.
 	CarrierFees *string `json:"carrier_fees,omitempty" url:"carrier_fees,omitempty"`
 	// Message direction. Possible values are `outbound` or `inbound`.
 	Direction string `json:"direction" url:"direction"`
@@ -3896,7 +3896,7 @@ type Message struct {
 	Status MessageDeliveryStatus `json:"status" url:"status"`
 	// Number of SMS segments. Always 1 for MMS.
 	Segments int `json:"segments" url:"segments"`
-	// Total charge for the message in USD.
+	// Total charge for the message in USD. For outbound messages, `0.0` until the message is sent. For SMS to some US carriers, a surcharge can be added when the delivery receipt arrives.
 	Charge string `json:"charge" url:"charge"`
 	// Date and time the message was accepted in ISO 8601 format.
 	SubmittedAt string `json:"submitted_at" url:"submitted_at"`
@@ -4676,7 +4676,7 @@ type MessageResponse struct {
 	Status MessageDeliveryStatus `json:"status" url:"status"`
 	// Number of SMS segments. Always 1 for MMS.
 	Segments int `json:"segments" url:"segments"`
-	// Total charge for the message in USD.
+	// Total charge for the message in USD. For outbound messages, `0.0` until the message is sent. For SMS to some US carriers, a surcharge can be added when the delivery receipt arrives.
 	Charge string `json:"charge" url:"charge"`
 	// Date and time the message was accepted in ISO 8601 format.
 	SubmittedAt string `json:"submitted_at" url:"submitted_at"`
@@ -4688,7 +4688,7 @@ type MessageResponse struct {
 	DeliveredAt *string `json:"delivered_at,omitempty" url:"delivered_at,omitempty"`
 	// Human-readable error message.
 	ErrorMessage *string `json:"error_message,omitempty" url:"error_message,omitempty"`
-	// Mobile carrier fees in USD.
+	// Mobile carrier fees in USD. For outbound messages, `0.0` until the message is sent. For SMS to some US carriers, the fees can increase when the delivery receipt arrives.
 	CarrierFees *string `json:"carrier_fees,omitempty" url:"carrier_fees,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -7393,9 +7393,9 @@ var (
 )
 
 type SendMessagesResponse struct {
-	// Mobile carrier fees in USD.
+	// Mobile carrier fees in USD. For outbound messages, `0.0` until the message is sent. For SMS to some US carriers, the fees can increase when the delivery receipt arrives.
 	CarrierFees *string `json:"carrier_fees,omitempty" url:"carrier_fees,omitempty"`
-	// Total charge for the message in USD.
+	// Total charge for the message in USD. For outbound messages, `0.0` until the message is sent. For SMS to some US carriers, a surcharge can be added when the delivery receipt arrives.
 	Charge *string `json:"charge,omitempty" url:"charge,omitempty"`
 	// Message direction. Possible values are `outbound`, `inbound`.
 	Direction *string `json:"direction,omitempty" url:"direction,omitempty"`
