@@ -676,6 +676,7 @@ request := &v3.SipTrunkCreateRequest{
         IPRestrict: false,
         DidinfoEnabled: true,
         CallRestrict: true,
+        CostLimit: true,
         ChannelsRestrict: false,
         RewriteEnabled: true,
         TranscriptionEnabled: true,
@@ -780,7 +781,7 @@ client.SipTrunks.Create(
 <dl>
 <dd>
 
-**costLimit:** `*bool` — Indicates if the max cost limit for an outbound call limit is activated for the SIP trunk.
+**costLimit:** `bool` — Indicates if the max cost limit for an outbound call limit is activated for the SIP trunk.
     
 </dd>
 </dl>
@@ -6733,7 +6734,7 @@ client.SmsAndMms.Messages.List(
 <dl>
 <dd>
 
-Sends an SMS or MMS message. MMS is supported for U.S. numbers only. Track delivery using the returned `message_id` and the message status callback. The recipient must be opted in to receive messages from the account; sending to an opted-out number fails. Each message is charged to the account balance; `charge` in the response shows the amount.
+Sends an SMS or MMS message. MMS is supported for U.S. numbers only. Track delivery using the returned `message_id` and the message status callback. The recipient must be opted in to receive messages from the account; sending to an opted-out number fails. Each message is charged to the account balance; `charge` in the response is `0.0` until the message is sent, so read the amount from the message later.
 </dd>
 </dl>
 </dd>
