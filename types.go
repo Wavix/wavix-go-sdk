@@ -20666,13 +20666,14 @@ var (
 	whatsAppMessageListItemFieldStatus                 = big.NewInt(1 << 2)
 	whatsAppMessageListItemFieldFrom                   = big.NewInt(1 << 3)
 	whatsAppMessageListItemFieldTo                     = big.NewInt(1 << 4)
-	whatsAppMessageListItemFieldCountry                = big.NewInt(1 << 5)
-	whatsAppMessageListItemFieldCreatedAt              = big.NewInt(1 << 6)
-	whatsAppMessageListItemFieldContent                = big.NewInt(1 << 7)
-	whatsAppMessageListItemFieldServiceWindowOpenUntil = big.NewInt(1 << 8)
-	whatsAppMessageListItemFieldError                  = big.NewInt(1 << 9)
-	whatsAppMessageListItemFieldCharge                 = big.NewInt(1 << 10)
-	whatsAppMessageListItemFieldCategory               = big.NewInt(1 << 11)
+	whatsAppMessageListItemFieldUsername               = big.NewInt(1 << 5)
+	whatsAppMessageListItemFieldCountry                = big.NewInt(1 << 6)
+	whatsAppMessageListItemFieldCreatedAt              = big.NewInt(1 << 7)
+	whatsAppMessageListItemFieldContent                = big.NewInt(1 << 8)
+	whatsAppMessageListItemFieldServiceWindowOpenUntil = big.NewInt(1 << 9)
+	whatsAppMessageListItemFieldError                  = big.NewInt(1 << 10)
+	whatsAppMessageListItemFieldCharge                 = big.NewInt(1 << 11)
+	whatsAppMessageListItemFieldCategory               = big.NewInt(1 << 12)
 )
 
 type WhatsAppMessageListItem struct {
@@ -20697,6 +20698,8 @@ type WhatsAppMessageListItem struct {
 	From string `json:"from" url:"from"`
 	// For `outbound` messages, the recipient's phone number. For `inbound`, the phone number of your sender that received it.
 	To string `json:"to" url:"to"`
+	// For `inbound` messages, the WhatsApp username of the sender, when the sender has one. Absent otherwise. It can change, so identify the sender by `from`.
+	Username *string `json:"username,omitempty" url:"username,omitempty"`
 	// Country of the customer's phone number, as an ISO 3166-1 alpha-2 code, or `null` if the country can't be determined from the number.
 	Country *string `json:"country,omitempty" url:"country,omitempty"`
 	// Date and time the message was created, in ISO 8601 format.
@@ -20757,6 +20760,13 @@ func (w *WhatsAppMessageListItem) GetTo() string {
 		return ""
 	}
 	return w.To
+}
+
+func (w *WhatsAppMessageListItem) GetUsername() *string {
+	if w == nil {
+		return nil
+	}
+	return w.Username
 }
 
 func (w *WhatsAppMessageListItem) GetCountry() *string {
@@ -20855,6 +20865,13 @@ func (w *WhatsAppMessageListItem) SetFrom(from string) {
 func (w *WhatsAppMessageListItem) SetTo(to string) {
 	w.To = to
 	w.require(whatsAppMessageListItemFieldTo)
+}
+
+// SetUsername sets the Username field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppMessageListItem) SetUsername(username *string) {
+	w.Username = username
+	w.require(whatsAppMessageListItemFieldUsername)
 }
 
 // SetCountry sets the Country field and marks it as non-optional;
@@ -21428,10 +21445,11 @@ var (
 	whatsAppMessageReceivedEventDataFieldFrom                   = big.NewInt(1 << 1)
 	whatsAppMessageReceivedEventDataFieldTo                     = big.NewInt(1 << 2)
 	whatsAppMessageReceivedEventDataFieldProfileName            = big.NewInt(1 << 3)
-	whatsAppMessageReceivedEventDataFieldContent                = big.NewInt(1 << 4)
-	whatsAppMessageReceivedEventDataFieldContext                = big.NewInt(1 << 5)
-	whatsAppMessageReceivedEventDataFieldReferral               = big.NewInt(1 << 6)
-	whatsAppMessageReceivedEventDataFieldServiceWindowOpenUntil = big.NewInt(1 << 7)
+	whatsAppMessageReceivedEventDataFieldUsername               = big.NewInt(1 << 4)
+	whatsAppMessageReceivedEventDataFieldContent                = big.NewInt(1 << 5)
+	whatsAppMessageReceivedEventDataFieldContext                = big.NewInt(1 << 6)
+	whatsAppMessageReceivedEventDataFieldReferral               = big.NewInt(1 << 7)
+	whatsAppMessageReceivedEventDataFieldServiceWindowOpenUntil = big.NewInt(1 << 8)
 )
 
 type WhatsAppMessageReceivedEventData struct {
@@ -21442,8 +21460,10 @@ type WhatsAppMessageReceivedEventData struct {
 	// Your sender's phone number that received the message, in E.164 format.
 	To string `json:"to" url:"to"`
 	// Name on the contact's WhatsApp profile, or null when the provider doesn't report it.
-	ProfileName *string                 `json:"profile_name,omitempty" url:"profile_name,omitempty"`
-	Content     *WhatsAppInboundContent `json:"content" url:"content"`
+	ProfileName *string `json:"profile_name,omitempty" url:"profile_name,omitempty"`
+	// WhatsApp username of the person who sent the message. Present only when the sender has a username. It can change or be removed, so identify the sender by `from`.
+	Username *string                 `json:"username,omitempty" url:"username,omitempty"`
+	Content  *WhatsAppInboundContent `json:"content" url:"content"`
 	// The message this message replies to, or null when it isn't a reply.
 	Context *WhatsAppInboundContext `json:"context,omitempty" url:"context,omitempty"`
 	// The ad or post the contact came from, or null when the conversation didn't start from one.
@@ -21484,6 +21504,13 @@ func (w *WhatsAppMessageReceivedEventData) GetProfileName() *string {
 		return nil
 	}
 	return w.ProfileName
+}
+
+func (w *WhatsAppMessageReceivedEventData) GetUsername() *string {
+	if w == nil {
+		return nil
+	}
+	return w.Username
 }
 
 func (w *WhatsAppMessageReceivedEventData) GetContent() *WhatsAppInboundContent {
@@ -21554,6 +21581,13 @@ func (w *WhatsAppMessageReceivedEventData) SetTo(to string) {
 func (w *WhatsAppMessageReceivedEventData) SetProfileName(profileName *string) {
 	w.ProfileName = profileName
 	w.require(whatsAppMessageReceivedEventDataFieldProfileName)
+}
+
+// SetUsername sets the Username field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppMessageReceivedEventData) SetUsername(username *string) {
+	w.Username = username
+	w.require(whatsAppMessageReceivedEventDataFieldUsername)
 }
 
 // SetContent sets the Content field and marks it as non-optional;
