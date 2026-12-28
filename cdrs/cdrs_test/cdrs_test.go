@@ -275,7 +275,7 @@ func TestCdrsListAllWithWireMock(
 			1,
 		),
 		PerPage: v3.Int(
-			25,
+			100,
 		),
 	}
 	_, invocationErr := client.Cdrs.ListAll(
@@ -287,5 +287,5 @@ func TestCdrsListAllWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestCdrsListAllWithWireMock", "GET", "/v1/cdrs/all", map[string]interface{}{"from": "2023-01-01", "to": "2023-09-01", "type": "received", "from_search": "13524815863", "to_search": "12565378257", "sip_trunk": "12321", "uuid": "99df5ffd-962a-410f-bcce-d08f1f7f328c", "page": "1", "per_page": "25"}, 1)
+	VerifyRequestCount(t, "TestCdrsListAllWithWireMock", "GET", "/v1/cdrs/all", map[string]interface{}{"from": "2023-01-01", "to": "2023-09-01", "type": "received", "from_search": "13524815863", "to_search": "12565378257", "sip_trunk": "12321", "uuid": "99df5ffd-962a-410f-bcce-d08f1f7f328c", "page": "1", "per_page": "100"}, 1)
 }

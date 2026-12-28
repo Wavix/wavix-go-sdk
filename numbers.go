@@ -134,9 +134,9 @@ var (
 )
 
 type DeleteNumbersRequest struct {
-	// Record IDs of the phone numbers to release. Mutually exclusive with `dids`.
-	IDs []*int `json:"-" url:"ids,omitempty"`
-	// Comma-separated phone numbers to release. Mutually exclusive with `ids`.
+	// Record IDs of the phone numbers to release, one `ids[]` per ID. Mutually exclusive with `dids`.
+	IDs []*int `json:"-" url:"ids[],omitempty"`
+	// Comma-separated phone numbers to release. Mutually exclusive with `ids[]`.
 	Dids *string `json:"-" url:"dids,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -526,10 +526,10 @@ type Number struct {
 	Status string `json:"status" url:"status"`
 	// Total inbound call duration in seconds for current month.
 	Seconds string `json:"seconds" url:"seconds"`
-	// Date and time the phone number was purchased in ISO 8601 format.
-	Added time.Time `json:"added" url:"added"`
-	// Date until which the number is paid.
-	PaidUntil time.Time `json:"paid_until" url:"paid_until" format:"date"`
+	// Date and time the phone number was purchased in ISO 8601 format. `null` when the purchase date isn't recorded.
+	Added *time.Time `json:"added,omitempty" url:"added,omitempty"`
+	// Date and time until which the number is paid, in ISO 8601 format. `null` when no paid period is recorded.
+	PaidUntil *time.Time `json:"paid_until,omitempty" url:"paid_until,omitempty"`
 	// Indicates whether SMS is enabled.
 	SmsEnabled bool `json:"sms_enabled" url:"sms_enabled"`
 	// Callback URL for inbound SMS and MMS messages.
@@ -685,16 +685,16 @@ func (n *Number) GetSeconds() string {
 	return n.Seconds
 }
 
-func (n *Number) GetAdded() time.Time {
+func (n *Number) GetAdded() *time.Time {
 	if n == nil {
-		return time.Time{}
+		return nil
 	}
 	return n.Added
 }
 
-func (n *Number) GetPaidUntil() time.Time {
+func (n *Number) GetPaidUntil() *time.Time {
 	if n == nil {
-		return time.Time{}
+		return nil
 	}
 	return n.PaidUntil
 }
@@ -897,14 +897,14 @@ func (n *Number) SetSeconds(seconds string) {
 
 // SetAdded sets the Added field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (n *Number) SetAdded(added time.Time) {
+func (n *Number) SetAdded(added *time.Time) {
 	n.Added = added
 	n.require(numberFieldAdded)
 }
 
 // SetPaidUntil sets the PaidUntil field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (n *Number) SetPaidUntil(paidUntil time.Time) {
+func (n *Number) SetPaidUntil(paidUntil *time.Time) {
 	n.PaidUntil = paidUntil
 	n.require(numberFieldPaidUntil)
 }
@@ -962,8 +962,8 @@ func (n *Number) UnmarshalJSON(data []byte) error {
 	type embed Number
 	var unmarshaler = struct {
 		embed
-		Added     *internal.DateTime `json:"added"`
-		PaidUntil *internal.Date     `json:"paid_until"`
+		Added     *internal.DateTime `json:"added,omitempty"`
+		PaidUntil *internal.DateTime `json:"paid_until,omitempty"`
 	}{
 		embed: embed(*n),
 	}
@@ -971,8 +971,8 @@ func (n *Number) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	*n = Number(unmarshaler.embed)
-	n.Added = unmarshaler.Added.Time()
-	n.PaidUntil = unmarshaler.PaidUntil.Time()
+	n.Added = unmarshaler.Added.TimePtr()
+	n.PaidUntil = unmarshaler.PaidUntil.TimePtr()
 	extraProperties, err := internal.ExtractExtraProperties(data, *n)
 	if err != nil {
 		return err
@@ -986,12 +986,12 @@ func (n *Number) MarshalJSON() ([]byte, error) {
 	type embed Number
 	var marshaler = struct {
 		embed
-		Added     *internal.DateTime `json:"added"`
-		PaidUntil *internal.Date     `json:"paid_until"`
+		Added     *internal.DateTime `json:"added,omitempty"`
+		PaidUntil *internal.DateTime `json:"paid_until,omitempty"`
 	}{
 		embed:     embed(*n),
-		Added:     internal.NewDateTime(n.Added),
-		PaidUntil: internal.NewDate(n.PaidUntil),
+		Added:     internal.NewOptionalDateTime(n.Added),
+		PaidUntil: internal.NewOptionalDateTime(n.PaidUntil),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, n.explicitFields)
 	return json.Marshal(explicitMarshaler)

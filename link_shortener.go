@@ -25,7 +25,7 @@ type ShortLinkCreateRequest struct {
 	ExpirationTime *time.Time `json:"expiration_time,omitempty" url:"-"`
 	// Fallback URL for expired or invalid links. Must be `https://` — same open-redirect/phishing considerations as `link` apply.
 	FallbackURL *string `json:"fallback_url,omitempty" url:"-"`
-	// Phone number the short link is associated with, in E.164 format (without the leading `+`). Used to attribute click metrics returned by short link metrics list.
+	// Phone number the short link is associated with, in E.164 format. The leading `+` is optional. Used to attribute click metrics returned by short link metrics list.
 	Phone *string `json:"phone,omitempty" url:"-"`
 	// UTM campaign name for tracking insights.
 	UtmCampaign *string `json:"utm_campaign,omitempty" url:"-"`

@@ -20,7 +20,7 @@ var (
 )
 
 type SenderIDCreateRequest struct {
-	// Sender ID name. Can be either an alphanumeric string or a  phone number.
+	// Sender ID name. For an alphanumeric Sender ID, 3 to 11 letters, digits, spaces, and `+ _ & -`, with at least one letter and no leading space. For a numeric one, a purchased SMS-enabled number, digits only.
 	SenderID string          `json:"sender_id" url:"-"`
 	Type     v3.SenderIDType `json:"type" url:"-"`
 	// Two-letter ISO country codes where the Sender ID is allowlisted.
@@ -29,8 +29,8 @@ type SenderIDCreateRequest struct {
 	Usecase SenderIDCreateRequestUsecase `json:"usecase" url:"-"`
 	// Expected number of messages sent per month from the Sender ID. One of `1-1000`, `1001-20000`, `20001-50000`, `50001-100000`, or `More than 100000`. Each value is the message-count band for the month.
 	MonthlyVolume *SenderIDCreateRequestMonthlyVolume `json:"monthly_volume,omitempty" url:"-"`
-	// Message samples.
-	Samples []string `json:"samples,omitempty" url:"-"`
+	// Examples of the messages you plan to send from the Sender ID, 1 to 3.
+	Samples []string `json:"samples" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`

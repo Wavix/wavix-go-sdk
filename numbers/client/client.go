@@ -54,7 +54,7 @@ func (c *Client) List(
 	return response.Body, nil
 }
 
-// Releases the listed phone numbers back to stock. Selection accepts either `ids` (record IDs) or `dids` (phone numbers), but not both.
+// Releases the listed phone numbers back to stock. Selection accepts either `ids[]` (record IDs) or `dids` (phone numbers), but not both.
 func (c *Client) Delete(
 	ctx context.Context,
 	request *v3.DeleteNumbersRequest,

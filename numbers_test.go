@@ -1325,7 +1325,7 @@ func TestSettersNumber(t *testing.T) {
 
 	t.Run("SetAdded", func(t *testing.T) {
 		obj := &Number{}
-		var fernTestValueAdded time.Time
+		var fernTestValueAdded *time.Time
 		obj.SetAdded(fernTestValueAdded)
 		assert.Equal(t, fernTestValueAdded, obj.Added)
 		assert.NotNil(t, obj.explicitFields)
@@ -1333,7 +1333,7 @@ func TestSettersNumber(t *testing.T) {
 
 	t.Run("SetPaidUntil", func(t *testing.T) {
 		obj := &Number{}
-		var fernTestValuePaidUntil time.Time
+		var fernTestValuePaidUntil *time.Time
 		obj.SetPaidUntil(fernTestValuePaidUntil)
 		assert.Equal(t, fernTestValuePaidUntil, obj.PaidUntil)
 		assert.NotNil(t, obj.explicitFields)
@@ -1909,11 +1909,21 @@ func TestGettersNumber(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &Number{}
-		var expected time.Time
+		var expected *time.Time
 		obj.Added = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetAdded(), "getter should return the property value")
+	})
+
+	t.Run("GetAdded_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Number{}
+		obj.Added = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAdded(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetAdded_NilReceiver", func(t *testing.T) {
@@ -1932,11 +1942,21 @@ func TestGettersNumber(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &Number{}
-		var expected time.Time
+		var expected *time.Time
 		obj.PaidUntil = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetPaidUntil(), "getter should return the property value")
+	})
+
+	t.Run("GetPaidUntil_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Number{}
+		obj.PaidUntil = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPaidUntil(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetPaidUntil_NilReceiver", func(t *testing.T) {
@@ -2738,7 +2758,7 @@ func TestSettersMarkExplicitNumber(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &Number{}
-		var fernTestValueAdded time.Time
+		var fernTestValueAdded *time.Time
 
 		// Act
 		obj.SetAdded(fernTestValueAdded)
@@ -2769,7 +2789,7 @@ func TestSettersMarkExplicitNumber(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &Number{}
-		var fernTestValuePaidUntil time.Time
+		var fernTestValuePaidUntil *time.Time
 
 		// Act
 		obj.SetPaidUntil(fernTestValuePaidUntil)

@@ -1624,7 +1624,7 @@ client.Numbers.List(
 <dl>
 <dd>
 
-Releases the listed phone numbers back to stock. Selection accepts either `ids` (record IDs) or `dids` (phone numbers), but not both.
+Releases the listed phone numbers back to stock. Selection accepts either `ids[]` (record IDs) or `dids` (phone numbers), but not both.
 </dd>
 </dl>
 </dd>
@@ -1663,7 +1663,7 @@ client.Numbers.Delete(
 <dl>
 <dd>
 
-**ids:** `*int` — Record IDs of the phone numbers to release. Mutually exclusive with `dids`.
+**ids:** `*int` — Record IDs of the phone numbers to release, one `ids[]` per ID. Mutually exclusive with `dids`.
     
 </dd>
 </dl>
@@ -1671,7 +1671,7 @@ client.Numbers.Delete(
 <dl>
 <dd>
 
-**dids:** `*string` — Comma-separated phone numbers to release. Mutually exclusive with `ids`.
+**dids:** `*string` — Comma-separated phone numbers to release. Mutually exclusive with `ids[]`.
     
 </dd>
 </dl>
@@ -2140,7 +2140,7 @@ client.Cdrs.List(
 <dl>
 <dd>
 
-**perPage:** `*int` — Number of records to return per page. Default `25`.
+**perPage:** `*int` — Number of records to return per page. Default `100`.
     
 </dd>
 </dl>
@@ -2369,7 +2369,7 @@ client.Cdrs.Retranscribe(
 <dl>
 <dd>
 
-**language:** `*v3.TranscriptionLanguage` 
+**language:** `*v3.TranscriptionLanguage` — When `language` is `null` or omitted, the call's own language is used when it has one; otherwise the platform auto-detects the language.
     
 </dd>
 </dl>
@@ -2573,7 +2573,7 @@ request := &v3.ListAllCdrsRequest{
             1,
         ),
         PerPage: v3.Int(
-            25,
+            100,
         ),
     }
 client.Cdrs.ListAll(
@@ -2659,7 +2659,7 @@ client.Cdrs.ListAll(
 <dl>
 <dd>
 
-**page:** `*int` — Page number to retrieve. Default `1`.
+**page:** `*int` — Not used. The stream returns every matching call.
     
 </dd>
 </dl>
@@ -2667,7 +2667,7 @@ client.Cdrs.ListAll(
 <dl>
 <dd>
 
-**perPage:** `*int` — Number of records to return per page. Default `25`.
+**perPage:** `*int` — Not used. The stream returns every matching call.
     
 </dd>
 </dl>
@@ -2793,7 +2793,7 @@ client.CallRecording.List(
 <dl>
 <dd>
 
-**sipTrunks:** `*string` — Filters recordings of outbound calls placed through the listed SIP trunk logins.
+**sipTrunks:** `*string` — Filters recordings of outbound calls placed through the listed SIP trunk logins, one `sip_trunks[]` per login.
     
 </dd>
 </dl>
@@ -3186,7 +3186,7 @@ client.SpeechAnalytics.Retranscribe(
 <dl>
 <dd>
 
-**callbackURL:** `string` — Callback URL for transcription status updates.
+**callbackURL:** `string` — Callback URL for transcription status updates. Must be an `http` or `https` URL.
     
 </dd>
 </dl>
@@ -4322,7 +4322,7 @@ client.LinkShortener.Create(
 <dl>
 <dd>
 
-**phone:** `*string` — Phone number the short link is associated with, in E.164 format (without the leading `+`). Used to attribute click metrics returned by short link metrics list.
+**phone:** `*string` — Phone number the short link is associated with, in E.164 format. The leading `+` is optional. Used to attribute click metrics returned by short link metrics list.
     
 </dd>
 </dl>
@@ -6186,6 +6186,10 @@ request := &smsandmms.SenderIDCreateRequest{
             "countries",
         },
         Usecase: smsandmms.SenderIDCreateRequestUsecaseTransactional,
+        Samples: []string{
+            "Sample message 1",
+            "Sample message 2",
+        },
     }
 client.SmsAndMms.SenderIDs.Create(
         context.TODO(),
@@ -6206,7 +6210,7 @@ client.SmsAndMms.SenderIDs.Create(
 <dl>
 <dd>
 
-**senderID:** `string` — Sender ID name. Can be either an alphanumeric string or a  phone number.
+**senderID:** `string` — Sender ID name. For an alphanumeric Sender ID, 3 to 11 letters, digits, spaces, and `+ _ & -`, with at least one letter and no leading space. For a numeric one, a purchased SMS-enabled number, digits only.
     
 </dd>
 </dl>
@@ -6246,7 +6250,7 @@ client.SmsAndMms.SenderIDs.Create(
 <dl>
 <dd>
 
-**samples:** `[]string` — Message samples.
+**samples:** `[]string` — Examples of the messages you plan to send from the Sender ID, 1 to 3.
     
 </dd>
 </dl>
@@ -6602,7 +6606,7 @@ request := &smsandmms.ListMessagesRequest{
                 "2023-04-13",
             ),
         ),
-        Type: "outbound",
+        Type: smsandmms.ListMessagesRequestTypeInbound,
         From: v3.String(
             "15072429497",
         ),
@@ -6654,7 +6658,7 @@ client.SmsAndMms.Messages.List(
 <dl>
 <dd>
 
-**type_:** `string` — Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
+**type_:** `*smsandmms.ListMessagesRequestType` — Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
     
 </dd>
 </dl>
@@ -6931,7 +6935,7 @@ request := &smsandmms.ListAllMessagesRequest{
         SentBefore: v3.String(
             "2023-04-13T23:59:59",
         ),
-        Type: "outbound",
+        Type: smsandmms.ListAllMessagesRequestTypeInbound,
         From: v3.String(
             "15072429497",
         ),
@@ -6977,7 +6981,7 @@ client.SmsAndMms.Messages.ListAll(
 <dl>
 <dd>
 
-**type_:** `string` — Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
+**type_:** `*smsandmms.ListAllMessagesRequestType` — Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
     
 </dd>
 </dl>

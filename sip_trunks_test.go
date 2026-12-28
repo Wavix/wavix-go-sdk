@@ -1361,7 +1361,7 @@ func TestSettersSipTrunkResponse(t *testing.T) {
 
 	t.Run("SetLabel", func(t *testing.T) {
 		obj := &SipTrunkResponse{}
-		var fernTestValueLabel string
+		var fernTestValueLabel *string
 		obj.SetLabel(fernTestValueLabel)
 		assert.Equal(t, fernTestValueLabel, obj.Label)
 		assert.NotNil(t, obj.explicitFields)
@@ -1629,11 +1629,21 @@ func TestGettersSipTrunkResponse(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SipTrunkResponse{}
-		var expected string
+		var expected *string
 		obj.Label = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetLabel(), "getter should return the property value")
+	})
+
+	t.Run("GetLabel_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SipTrunkResponse{}
+		obj.Label = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLabel(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetLabel_NilReceiver", func(t *testing.T) {
@@ -2454,7 +2464,7 @@ func TestSettersMarkExplicitSipTrunkResponse(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SipTrunkResponse{}
-		var fernTestValueLabel string
+		var fernTestValueLabel *string
 
 		// Act
 		obj.SetLabel(fernTestValueLabel)
@@ -3192,7 +3202,7 @@ func TestSettersSipTrunkSummary(t *testing.T) {
 
 	t.Run("SetLabel", func(t *testing.T) {
 		obj := &SipTrunkSummary{}
-		var fernTestValueLabel string
+		var fernTestValueLabel *string
 		obj.SetLabel(fernTestValueLabel)
 		assert.Equal(t, fernTestValueLabel, obj.Label)
 		assert.NotNil(t, obj.explicitFields)
@@ -3388,11 +3398,21 @@ func TestGettersSipTrunkSummary(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SipTrunkSummary{}
-		var expected string
+		var expected *string
 		obj.Label = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetLabel(), "getter should return the property value")
+	})
+
+	t.Run("GetLabel_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SipTrunkSummary{}
+		obj.Label = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLabel(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetLabel_NilReceiver", func(t *testing.T) {
@@ -3886,7 +3906,7 @@ func TestSettersMarkExplicitSipTrunkSummary(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SipTrunkSummary{}
-		var fernTestValueLabel string
+		var fernTestValueLabel *string
 
 		// Act
 		obj.SetLabel(fernTestValueLabel)

@@ -1629,6 +1629,142 @@ func (c CampaignStatusUpdatedWebhookStatus) Ptr() *CampaignStatusUpdatedWebhookS
 }
 
 var (
+	cdrSearchErrorResponseFieldSuccess = big.NewInt(1 << 0)
+	cdrSearchErrorResponseFieldError   = big.NewInt(1 << 1)
+	cdrSearchErrorResponseFieldMessage = big.NewInt(1 << 2)
+	cdrSearchErrorResponseFieldType    = big.NewInt(1 << 3)
+)
+
+type CdrSearchErrorResponse struct {
+	// Indicates whether the request was successful. Always `false` for this error.
+	Success bool `json:"success" url:"success"`
+	// Error flag. Always `true` for this error.
+	Error *bool `json:"error,omitempty" url:"error,omitempty"`
+	// Human-readable description naming the missing or invalid request parameter. Absent when `type` is set.
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
+	// Present only when the `type` parameter, in the query or the request body, is not `placed` or `received`.
+	Type *string `json:"type,omitempty" url:"type,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CdrSearchErrorResponse) GetSuccess() bool {
+	if c == nil {
+		return false
+	}
+	return c.Success
+}
+
+func (c *CdrSearchErrorResponse) GetError() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.Error
+}
+
+func (c *CdrSearchErrorResponse) GetMessage() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Message
+}
+
+func (c *CdrSearchErrorResponse) GetType() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Type
+}
+
+func (c *CdrSearchErrorResponse) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CdrSearchErrorResponse) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CdrSearchErrorResponse) SetSuccess(success bool) {
+	c.Success = success
+	c.require(cdrSearchErrorResponseFieldSuccess)
+}
+
+// SetError sets the Error field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CdrSearchErrorResponse) SetError(error_ *bool) {
+	c.Error = error_
+	c.require(cdrSearchErrorResponseFieldError)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CdrSearchErrorResponse) SetMessage(message *string) {
+	c.Message = message
+	c.require(cdrSearchErrorResponseFieldMessage)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CdrSearchErrorResponse) SetType(type_ *string) {
+	c.Type = type_
+	c.require(cdrSearchErrorResponseFieldType)
+}
+
+func (c *CdrSearchErrorResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler CdrSearchErrorResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CdrSearchErrorResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CdrSearchErrorResponse) MarshalJSON() ([]byte, error) {
+	type embed CdrSearchErrorResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CdrSearchErrorResponse) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
 	cdrTranscriptionCompletedWebhookFieldUUID   = big.NewInt(1 << 0)
 	cdrTranscriptionCompletedWebhookFieldStatus = big.NewInt(1 << 1)
 )
@@ -5734,7 +5870,7 @@ var (
 )
 
 type OptOut struct {
-	// Phone number to opt out.
+	// Phone number to opt out, in E.164 format. The leading `+` is optional.
 	Number string `json:"number" url:"number"`
 	// Sender ID. If omitted, the phone number is opted out of all messages.
 	SenderID *string `json:"sender_id,omitempty" url:"sender_id,omitempty"`
@@ -15517,6 +15653,191 @@ func (v *VoiceCampaignCreateRequest) String() string {
 	return fmt.Sprintf("%#v", v)
 }
 
+// Error body that the voice campaign launch operation returns when the request is invalid or the campaign can't be launched.
+var (
+	voiceCampaignErrorResponseFieldSuccess = big.NewInt(1 << 0)
+	voiceCampaignErrorResponseFieldError   = big.NewInt(1 << 1)
+	voiceCampaignErrorResponseFieldMessage = big.NewInt(1 << 2)
+)
+
+type VoiceCampaignErrorResponse struct {
+	// Indicates whether the request was successful. Always `false` for this error.
+	Success bool `json:"success" url:"success"`
+	// Indicates that the request failed. Always `true` for this error.
+	Error *bool `json:"error,omitempty" url:"error,omitempty"`
+	// Description of the error. A string for a single error, or an array of strings when the request fails validation.
+	Message *VoiceCampaignErrorResponseMessage `json:"message" url:"message"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (v *VoiceCampaignErrorResponse) GetSuccess() bool {
+	if v == nil {
+		return false
+	}
+	return v.Success
+}
+
+func (v *VoiceCampaignErrorResponse) GetError() *bool {
+	if v == nil {
+		return nil
+	}
+	return v.Error
+}
+
+func (v *VoiceCampaignErrorResponse) GetMessage() *VoiceCampaignErrorResponseMessage {
+	if v == nil {
+		return nil
+	}
+	return v.Message
+}
+
+func (v *VoiceCampaignErrorResponse) GetExtraProperties() map[string]interface{} {
+	if v == nil {
+		return nil
+	}
+	return v.extraProperties
+}
+
+func (v *VoiceCampaignErrorResponse) require(field *big.Int) {
+	if v.explicitFields == nil {
+		v.explicitFields = big.NewInt(0)
+	}
+	v.explicitFields.Or(v.explicitFields, field)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VoiceCampaignErrorResponse) SetSuccess(success bool) {
+	v.Success = success
+	v.require(voiceCampaignErrorResponseFieldSuccess)
+}
+
+// SetError sets the Error field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VoiceCampaignErrorResponse) SetError(error_ *bool) {
+	v.Error = error_
+	v.require(voiceCampaignErrorResponseFieldError)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VoiceCampaignErrorResponse) SetMessage(message *VoiceCampaignErrorResponseMessage) {
+	v.Message = message
+	v.require(voiceCampaignErrorResponseFieldMessage)
+}
+
+func (v *VoiceCampaignErrorResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler VoiceCampaignErrorResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*v = VoiceCampaignErrorResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *v)
+	if err != nil {
+		return err
+	}
+	v.extraProperties = extraProperties
+	v.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (v *VoiceCampaignErrorResponse) MarshalJSON() ([]byte, error) {
+	type embed VoiceCampaignErrorResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*v),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, v.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (v *VoiceCampaignErrorResponse) String() string {
+	if v == nil {
+		return "<nil>"
+	}
+	if len(v.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(v.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(v); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", v)
+}
+
+// Description of the error. A string for a single error, or an array of strings when the request fails validation.
+type VoiceCampaignErrorResponseMessage struct {
+	// A single error message.
+	String string
+	// Every validation error found in the request, one message per error.
+	StringList []string
+
+	typ string
+}
+
+func (v *VoiceCampaignErrorResponseMessage) GetString() string {
+	if v == nil {
+		return ""
+	}
+	return v.String
+}
+
+func (v *VoiceCampaignErrorResponseMessage) GetStringList() []string {
+	if v == nil {
+		return nil
+	}
+	return v.StringList
+}
+
+func (v *VoiceCampaignErrorResponseMessage) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		v.typ = "String"
+		v.String = valueString
+		return nil
+	}
+	var valueStringList []string
+	if err := json.Unmarshal(data, &valueStringList); err == nil {
+		v.typ = "StringList"
+		v.StringList = valueStringList
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, v)
+}
+
+func (v VoiceCampaignErrorResponseMessage) MarshalJSON() ([]byte, error) {
+	if v.typ == "String" || v.String != "" {
+		return json.Marshal(v.String)
+	}
+	if v.typ == "StringList" || v.StringList != nil {
+		return json.Marshal(v.StringList)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", v)
+}
+
+type VoiceCampaignErrorResponseMessageVisitor interface {
+	VisitString(string) error
+	VisitStringList([]string) error
+}
+
+func (v *VoiceCampaignErrorResponseMessage) Accept(visitor VoiceCampaignErrorResponseMessageVisitor) error {
+	if v.typ == "String" || v.String != "" {
+		return visitor.VisitString(v.String)
+	}
+	if v.typ == "StringList" || v.StringList != nil {
+		return visitor.VisitStringList(v.StringList)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", v)
+}
+
 // Represents a WebRTC token that authorizes the Wavix embeddable widget to register against a SIP trunk.
 var (
 	webRtcTokenFieldUUID     = big.NewInt(1 << 0)
@@ -24565,47 +24886,294 @@ func (w *WhatsAppSendTemplate) String() string {
 	return fmt.Sprintf("%#v", w)
 }
 
-// Dynamic values for one button of the template. Each `type` requires specific fields and rejects the others, as listed in the `type` description. Consumed in `template.buttons` by `whatsapp_messages_send`.
+// Dynamic values for one button of the template. Consumed in `template.buttons` by `whatsapp_messages_send`. The `type` field decides which other fields are required or accepted; each type rejects the fields of the others. Possible values:
+//
+// - `quick_reply` — Sends a predefined reply. Requires `parameter`.
+// - `url` — Opens a URL. Requires `parameter`.
+// - `copy_code` — Copies a code to the clipboard. Requires `parameter`.
+// - `flow` — Opens a WhatsApp Flow. Accepts `flow_token` and `data`.
+// - `catalog` — Opens the business catalog. Accepts `thumbnail_product_retailer_id`.
+// - `multi_product` — Shows a message with several products. Requires `sections` and accepts `thumbnail_product_retailer_id`.
+// - `order_details` — Shows order details. Requires `action`.
+// - `voice_call` — Starts a voice call. Accepts `call_validity_period` and `call_context_payload`.
+type WhatsAppSendTemplateButton struct {
+	Type         string
+	QuickReply   *WhatsAppSendTemplateButtonQuickReply
+	URL          *WhatsAppSendTemplateButtonURL
+	CopyCode     *WhatsAppSendTemplateButtonCopyCode
+	Flow         *WhatsAppSendTemplateButtonFlow
+	Catalog      *WhatsAppSendTemplateButtonCatalog
+	MultiProduct *WhatsAppSendTemplateButtonMultiProduct
+	OrderDetails *WhatsAppSendTemplateButtonOrderDetails
+	VoiceCall    *WhatsAppSendTemplateButtonVoiceCall
+
+	rawJSON json.RawMessage
+}
+
+func (w *WhatsAppSendTemplateButton) GetType() string {
+	if w == nil {
+		return ""
+	}
+	return w.Type
+}
+
+func (w *WhatsAppSendTemplateButton) GetQuickReply() *WhatsAppSendTemplateButtonQuickReply {
+	if w == nil {
+		return nil
+	}
+	return w.QuickReply
+}
+
+func (w *WhatsAppSendTemplateButton) GetURL() *WhatsAppSendTemplateButtonURL {
+	if w == nil {
+		return nil
+	}
+	return w.URL
+}
+
+func (w *WhatsAppSendTemplateButton) GetCopyCode() *WhatsAppSendTemplateButtonCopyCode {
+	if w == nil {
+		return nil
+	}
+	return w.CopyCode
+}
+
+func (w *WhatsAppSendTemplateButton) GetFlow() *WhatsAppSendTemplateButtonFlow {
+	if w == nil {
+		return nil
+	}
+	return w.Flow
+}
+
+func (w *WhatsAppSendTemplateButton) GetCatalog() *WhatsAppSendTemplateButtonCatalog {
+	if w == nil {
+		return nil
+	}
+	return w.Catalog
+}
+
+func (w *WhatsAppSendTemplateButton) GetMultiProduct() *WhatsAppSendTemplateButtonMultiProduct {
+	if w == nil {
+		return nil
+	}
+	return w.MultiProduct
+}
+
+func (w *WhatsAppSendTemplateButton) GetOrderDetails() *WhatsAppSendTemplateButtonOrderDetails {
+	if w == nil {
+		return nil
+	}
+	return w.OrderDetails
+}
+
+func (w *WhatsAppSendTemplateButton) GetVoiceCall() *WhatsAppSendTemplateButtonVoiceCall {
+	if w == nil {
+		return nil
+	}
+	return w.VoiceCall
+}
+
+func (w *WhatsAppSendTemplateButton) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	w.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", w)
+	}
+	switch unmarshaler.Type {
+	case "quick_reply":
+		value := new(WhatsAppSendTemplateButtonQuickReply)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		w.QuickReply = value
+	case "url":
+		value := new(WhatsAppSendTemplateButtonURL)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		w.URL = value
+	case "copy_code":
+		value := new(WhatsAppSendTemplateButtonCopyCode)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		w.CopyCode = value
+	case "flow":
+		value := new(WhatsAppSendTemplateButtonFlow)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		w.Flow = value
+	case "catalog":
+		value := new(WhatsAppSendTemplateButtonCatalog)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		w.Catalog = value
+	case "multi_product":
+		value := new(WhatsAppSendTemplateButtonMultiProduct)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		w.MultiProduct = value
+	case "order_details":
+		value := new(WhatsAppSendTemplateButtonOrderDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		w.OrderDetails = value
+	case "voice_call":
+		value := new(WhatsAppSendTemplateButtonVoiceCall)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		w.VoiceCall = value
+	}
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w WhatsAppSendTemplateButton) MarshalJSON() ([]byte, error) {
+	if err := w.validate(); err != nil {
+		return nil, err
+	}
+	if w.QuickReply != nil {
+		return internal.MarshalJSONWithExtraProperty(w.QuickReply, "type", "quick_reply")
+	}
+	if w.URL != nil {
+		return internal.MarshalJSONWithExtraProperty(w.URL, "type", "url")
+	}
+	if w.CopyCode != nil {
+		return internal.MarshalJSONWithExtraProperty(w.CopyCode, "type", "copy_code")
+	}
+	if w.Flow != nil {
+		return internal.MarshalJSONWithExtraProperty(w.Flow, "type", "flow")
+	}
+	if w.Catalog != nil {
+		return internal.MarshalJSONWithExtraProperty(w.Catalog, "type", "catalog")
+	}
+	if w.MultiProduct != nil {
+		return internal.MarshalJSONWithExtraProperty(w.MultiProduct, "type", "multi_product")
+	}
+	if w.OrderDetails != nil {
+		return internal.MarshalJSONWithExtraProperty(w.OrderDetails, "type", "order_details")
+	}
+	if w.VoiceCall != nil {
+		return internal.MarshalJSONWithExtraProperty(w.VoiceCall, "type", "voice_call")
+	}
+	if len(w.rawJSON) > 0 {
+		return w.rawJSON, nil
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", w)
+}
+
+type WhatsAppSendTemplateButtonVisitor interface {
+	VisitQuickReply(*WhatsAppSendTemplateButtonQuickReply) error
+	VisitURL(*WhatsAppSendTemplateButtonURL) error
+	VisitCopyCode(*WhatsAppSendTemplateButtonCopyCode) error
+	VisitFlow(*WhatsAppSendTemplateButtonFlow) error
+	VisitCatalog(*WhatsAppSendTemplateButtonCatalog) error
+	VisitMultiProduct(*WhatsAppSendTemplateButtonMultiProduct) error
+	VisitOrderDetails(*WhatsAppSendTemplateButtonOrderDetails) error
+	VisitVoiceCall(*WhatsAppSendTemplateButtonVoiceCall) error
+}
+
+func (w *WhatsAppSendTemplateButton) Accept(visitor WhatsAppSendTemplateButtonVisitor) error {
+	if w.QuickReply != nil {
+		return visitor.VisitQuickReply(w.QuickReply)
+	}
+	if w.URL != nil {
+		return visitor.VisitURL(w.URL)
+	}
+	if w.CopyCode != nil {
+		return visitor.VisitCopyCode(w.CopyCode)
+	}
+	if w.Flow != nil {
+		return visitor.VisitFlow(w.Flow)
+	}
+	if w.Catalog != nil {
+		return visitor.VisitCatalog(w.Catalog)
+	}
+	if w.MultiProduct != nil {
+		return visitor.VisitMultiProduct(w.MultiProduct)
+	}
+	if w.OrderDetails != nil {
+		return visitor.VisitOrderDetails(w.OrderDetails)
+	}
+	if w.VoiceCall != nil {
+		return visitor.VisitVoiceCall(w.VoiceCall)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", w)
+}
+
+func (w *WhatsAppSendTemplateButton) validate() error {
+	if w == nil {
+		return fmt.Errorf("type %T is nil", w)
+	}
+	var fields []string
+	if w.QuickReply != nil {
+		fields = append(fields, "quick_reply")
+	}
+	if w.URL != nil {
+		fields = append(fields, "url")
+	}
+	if w.CopyCode != nil {
+		fields = append(fields, "copy_code")
+	}
+	if w.Flow != nil {
+		fields = append(fields, "flow")
+	}
+	if w.Catalog != nil {
+		fields = append(fields, "catalog")
+	}
+	if w.MultiProduct != nil {
+		fields = append(fields, "multi_product")
+	}
+	if w.OrderDetails != nil {
+		fields = append(fields, "order_details")
+	}
+	if w.VoiceCall != nil {
+		fields = append(fields, "voice_call")
+	}
+	if len(fields) == 0 {
+		if w.Type != "" {
+			if len(w.rawJSON) > 0 {
+				return nil
+			}
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", w, w.Type)
+		}
+		return fmt.Errorf("type %T is empty", w)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", w, fields)
+	}
+	if w.Type != "" {
+		field := fields[0]
+		if w.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				w,
+				w.Type,
+				w,
+			)
+		}
+	}
+	return nil
+}
+
+// Values of a button that opens the business catalog. Consumed in `template.buttons` by `whatsapp_messages_send`.
 var (
-	whatsAppSendTemplateButtonFieldType                       = big.NewInt(1 << 0)
-	whatsAppSendTemplateButtonFieldParameter                  = big.NewInt(1 << 1)
-	whatsAppSendTemplateButtonFieldFlowToken                  = big.NewInt(1 << 2)
-	whatsAppSendTemplateButtonFieldData                       = big.NewInt(1 << 3)
-	whatsAppSendTemplateButtonFieldThumbnailProductRetailerID = big.NewInt(1 << 4)
-	whatsAppSendTemplateButtonFieldSections                   = big.NewInt(1 << 5)
-	whatsAppSendTemplateButtonFieldAction                     = big.NewInt(1 << 6)
-	whatsAppSendTemplateButtonFieldCallValidityPeriod         = big.NewInt(1 << 7)
-	whatsAppSendTemplateButtonFieldCallContextPayload         = big.NewInt(1 << 8)
+	whatsAppSendTemplateButtonCatalogFieldThumbnailProductRetailerID = big.NewInt(1 << 0)
 )
 
-type WhatsAppSendTemplateButton struct {
-	// Button type. Possible values:
-	//
-	// - `quick_reply` — Sends a predefined reply. Requires `parameter`.
-	// - `url` — Opens a URL. Requires `parameter`.
-	// - `copy_code` — Copies a code to the clipboard. Requires `parameter`.
-	// - `flow` — Opens a WhatsApp Flow. Accepts `flow_token` and `data`.
-	// - `catalog` — Opens the business catalog. Accepts `thumbnail_product_retailer_id`.
-	// - `multi_product` — Shows a message with several products. Requires `sections` and accepts `thumbnail_product_retailer_id`.
-	// - `order_details` — Shows order details. Requires `action`.
-	// - `voice_call` — Starts a voice call. Accepts `call_validity_period` and `call_context_payload`.
-	Type WhatsAppSendTemplateButtonType `json:"type" url:"type"`
-	// Dynamic value of a `quick_reply`, `url`, or `copy_code` button. Required for those types. A `quick_reply` value must not begin with `wvx-ct:`, a prefix reserved for campaign buttons; such a request is rejected.
-	Parameter *string `json:"parameter,omitempty" url:"parameter,omitempty"`
-	// Flow token of a `flow` button.
-	FlowToken *string `json:"flow_token,omitempty" url:"flow_token,omitempty"`
-	// Initial data passed to the Flow of a `flow` button.
-	Data map[string]any `json:"data,omitempty" url:"data,omitempty"`
-	// Retailer ID of the product shown as the thumbnail of a `catalog` or `multi_product` button.
+type WhatsAppSendTemplateButtonCatalog struct {
+	// Retailer ID of the product shown as the button's thumbnail.
 	ThumbnailProductRetailerID *string `json:"thumbnail_product_retailer_id,omitempty" url:"thumbnail_product_retailer_id,omitempty"`
-	// Product sections of a `multi_product` button. Required for that type.
-	Sections []map[string]any `json:"sections,omitempty" url:"sections,omitempty"`
-	// Order details of an `order_details` button. Required for that type.
-	Action map[string]any `json:"action,omitempty" url:"action,omitempty"`
-	// How long a `voice_call` button stays valid.
-	CallValidityPeriod *int `json:"call_validity_period,omitempty" url:"call_validity_period,omitempty"`
-	// Context payload returned with a call started from a `voice_call` button.
-	CallContextPayload *string `json:"call_context_payload,omitempty" url:"call_context_payload,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -24614,153 +25182,41 @@ type WhatsAppSendTemplateButton struct {
 	rawJSON         json.RawMessage
 }
 
-func (w *WhatsAppSendTemplateButton) GetType() WhatsAppSendTemplateButtonType {
-	if w == nil {
-		return ""
-	}
-	return w.Type
-}
-
-func (w *WhatsAppSendTemplateButton) GetParameter() *string {
-	if w == nil {
-		return nil
-	}
-	return w.Parameter
-}
-
-func (w *WhatsAppSendTemplateButton) GetFlowToken() *string {
-	if w == nil {
-		return nil
-	}
-	return w.FlowToken
-}
-
-func (w *WhatsAppSendTemplateButton) GetData() map[string]any {
-	if w == nil {
-		return nil
-	}
-	return w.Data
-}
-
-func (w *WhatsAppSendTemplateButton) GetThumbnailProductRetailerID() *string {
+func (w *WhatsAppSendTemplateButtonCatalog) GetThumbnailProductRetailerID() *string {
 	if w == nil {
 		return nil
 	}
 	return w.ThumbnailProductRetailerID
 }
 
-func (w *WhatsAppSendTemplateButton) GetSections() []map[string]any {
-	if w == nil {
-		return nil
-	}
-	return w.Sections
-}
-
-func (w *WhatsAppSendTemplateButton) GetAction() map[string]any {
-	if w == nil {
-		return nil
-	}
-	return w.Action
-}
-
-func (w *WhatsAppSendTemplateButton) GetCallValidityPeriod() *int {
-	if w == nil {
-		return nil
-	}
-	return w.CallValidityPeriod
-}
-
-func (w *WhatsAppSendTemplateButton) GetCallContextPayload() *string {
-	if w == nil {
-		return nil
-	}
-	return w.CallContextPayload
-}
-
-func (w *WhatsAppSendTemplateButton) GetExtraProperties() map[string]interface{} {
+func (w *WhatsAppSendTemplateButtonCatalog) GetExtraProperties() map[string]interface{} {
 	if w == nil {
 		return nil
 	}
 	return w.extraProperties
 }
 
-func (w *WhatsAppSendTemplateButton) require(field *big.Int) {
+func (w *WhatsAppSendTemplateButtonCatalog) require(field *big.Int) {
 	if w.explicitFields == nil {
 		w.explicitFields = big.NewInt(0)
 	}
 	w.explicitFields.Or(w.explicitFields, field)
 }
 
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateButton) SetType(type_ WhatsAppSendTemplateButtonType) {
-	w.Type = type_
-	w.require(whatsAppSendTemplateButtonFieldType)
-}
-
-// SetParameter sets the Parameter field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateButton) SetParameter(parameter *string) {
-	w.Parameter = parameter
-	w.require(whatsAppSendTemplateButtonFieldParameter)
-}
-
-// SetFlowToken sets the FlowToken field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateButton) SetFlowToken(flowToken *string) {
-	w.FlowToken = flowToken
-	w.require(whatsAppSendTemplateButtonFieldFlowToken)
-}
-
-// SetData sets the Data field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateButton) SetData(data map[string]any) {
-	w.Data = data
-	w.require(whatsAppSendTemplateButtonFieldData)
-}
-
 // SetThumbnailProductRetailerID sets the ThumbnailProductRetailerID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateButton) SetThumbnailProductRetailerID(thumbnailProductRetailerID *string) {
+func (w *WhatsAppSendTemplateButtonCatalog) SetThumbnailProductRetailerID(thumbnailProductRetailerID *string) {
 	w.ThumbnailProductRetailerID = thumbnailProductRetailerID
-	w.require(whatsAppSendTemplateButtonFieldThumbnailProductRetailerID)
+	w.require(whatsAppSendTemplateButtonCatalogFieldThumbnailProductRetailerID)
 }
 
-// SetSections sets the Sections field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateButton) SetSections(sections []map[string]any) {
-	w.Sections = sections
-	w.require(whatsAppSendTemplateButtonFieldSections)
-}
-
-// SetAction sets the Action field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateButton) SetAction(action map[string]any) {
-	w.Action = action
-	w.require(whatsAppSendTemplateButtonFieldAction)
-}
-
-// SetCallValidityPeriod sets the CallValidityPeriod field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateButton) SetCallValidityPeriod(callValidityPeriod *int) {
-	w.CallValidityPeriod = callValidityPeriod
-	w.require(whatsAppSendTemplateButtonFieldCallValidityPeriod)
-}
-
-// SetCallContextPayload sets the CallContextPayload field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateButton) SetCallContextPayload(callContextPayload *string) {
-	w.CallContextPayload = callContextPayload
-	w.require(whatsAppSendTemplateButtonFieldCallContextPayload)
-}
-
-func (w *WhatsAppSendTemplateButton) UnmarshalJSON(data []byte) error {
-	type unmarshaler WhatsAppSendTemplateButton
+func (w *WhatsAppSendTemplateButtonCatalog) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateButtonCatalog
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*w = WhatsAppSendTemplateButton(value)
+	*w = WhatsAppSendTemplateButtonCatalog(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *w)
 	if err != nil {
 		return err
@@ -24770,8 +25226,8 @@ func (w *WhatsAppSendTemplateButton) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (w *WhatsAppSendTemplateButton) MarshalJSON() ([]byte, error) {
-	type embed WhatsAppSendTemplateButton
+func (w *WhatsAppSendTemplateButtonCatalog) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateButtonCatalog
 	var marshaler = struct {
 		embed
 	}{
@@ -24781,7 +25237,7 @@ func (w *WhatsAppSendTemplateButton) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (w *WhatsAppSendTemplateButton) String() string {
+func (w *WhatsAppSendTemplateButtonCatalog) String() string {
 	if w == nil {
 		return "<nil>"
 	}
@@ -24796,54 +25252,657 @@ func (w *WhatsAppSendTemplateButton) String() string {
 	return fmt.Sprintf("%#v", w)
 }
 
-// Button type. Possible values:
-//
-// - `quick_reply` — Sends a predefined reply. Requires `parameter`.
-// - `url` — Opens a URL. Requires `parameter`.
-// - `copy_code` — Copies a code to the clipboard. Requires `parameter`.
-// - `flow` — Opens a WhatsApp Flow. Accepts `flow_token` and `data`.
-// - `catalog` — Opens the business catalog. Accepts `thumbnail_product_retailer_id`.
-// - `multi_product` — Shows a message with several products. Requires `sections` and accepts `thumbnail_product_retailer_id`.
-// - `order_details` — Shows order details. Requires `action`.
-// - `voice_call` — Starts a voice call. Accepts `call_validity_period` and `call_context_payload`.
-type WhatsAppSendTemplateButtonType string
-
-const (
-	WhatsAppSendTemplateButtonTypeQuickReply   WhatsAppSendTemplateButtonType = "quick_reply"
-	WhatsAppSendTemplateButtonTypeURL          WhatsAppSendTemplateButtonType = "url"
-	WhatsAppSendTemplateButtonTypeCopyCode     WhatsAppSendTemplateButtonType = "copy_code"
-	WhatsAppSendTemplateButtonTypeFlow         WhatsAppSendTemplateButtonType = "flow"
-	WhatsAppSendTemplateButtonTypeCatalog      WhatsAppSendTemplateButtonType = "catalog"
-	WhatsAppSendTemplateButtonTypeMultiProduct WhatsAppSendTemplateButtonType = "multi_product"
-	WhatsAppSendTemplateButtonTypeOrderDetails WhatsAppSendTemplateButtonType = "order_details"
-	WhatsAppSendTemplateButtonTypeVoiceCall    WhatsAppSendTemplateButtonType = "voice_call"
+// Dynamic value of a copy code button. Consumed in `template.buttons` by `whatsapp_messages_send`.
+var (
+	whatsAppSendTemplateButtonCopyCodeFieldParameter = big.NewInt(1 << 0)
 )
 
-func NewWhatsAppSendTemplateButtonTypeFromString(s string) (WhatsAppSendTemplateButtonType, error) {
-	switch s {
-	case "quick_reply":
-		return WhatsAppSendTemplateButtonTypeQuickReply, nil
-	case "url":
-		return WhatsAppSendTemplateButtonTypeURL, nil
-	case "copy_code":
-		return WhatsAppSendTemplateButtonTypeCopyCode, nil
-	case "flow":
-		return WhatsAppSendTemplateButtonTypeFlow, nil
-	case "catalog":
-		return WhatsAppSendTemplateButtonTypeCatalog, nil
-	case "multi_product":
-		return WhatsAppSendTemplateButtonTypeMultiProduct, nil
-	case "order_details":
-		return WhatsAppSendTemplateButtonTypeOrderDetails, nil
-	case "voice_call":
-		return WhatsAppSendTemplateButtonTypeVoiceCall, nil
-	}
-	var t WhatsAppSendTemplateButtonType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
+type WhatsAppSendTemplateButtonCopyCode struct {
+	// Code the button copies to the clipboard.
+	Parameter string `json:"parameter" url:"parameter"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
 }
 
-func (w WhatsAppSendTemplateButtonType) Ptr() *WhatsAppSendTemplateButtonType {
-	return &w
+func (w *WhatsAppSendTemplateButtonCopyCode) GetParameter() string {
+	if w == nil {
+		return ""
+	}
+	return w.Parameter
+}
+
+func (w *WhatsAppSendTemplateButtonCopyCode) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppSendTemplateButtonCopyCode) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetParameter sets the Parameter field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateButtonCopyCode) SetParameter(parameter string) {
+	w.Parameter = parameter
+	w.require(whatsAppSendTemplateButtonCopyCodeFieldParameter)
+}
+
+func (w *WhatsAppSendTemplateButtonCopyCode) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateButtonCopyCode
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppSendTemplateButtonCopyCode(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppSendTemplateButtonCopyCode) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateButtonCopyCode
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppSendTemplateButtonCopyCode) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Values of a button that opens a WhatsApp Flow. Consumed in `template.buttons` by `whatsapp_messages_send`.
+var (
+	whatsAppSendTemplateButtonFlowFieldFlowToken = big.NewInt(1 << 0)
+	whatsAppSendTemplateButtonFlowFieldData      = big.NewInt(1 << 1)
+)
+
+type WhatsAppSendTemplateButtonFlow struct {
+	// Flow token passed to the Flow.
+	FlowToken *string `json:"flow_token,omitempty" url:"flow_token,omitempty"`
+	// Initial data passed to the Flow.
+	Data map[string]any `json:"data,omitempty" url:"data,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WhatsAppSendTemplateButtonFlow) GetFlowToken() *string {
+	if w == nil {
+		return nil
+	}
+	return w.FlowToken
+}
+
+func (w *WhatsAppSendTemplateButtonFlow) GetData() map[string]any {
+	if w == nil {
+		return nil
+	}
+	return w.Data
+}
+
+func (w *WhatsAppSendTemplateButtonFlow) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppSendTemplateButtonFlow) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetFlowToken sets the FlowToken field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateButtonFlow) SetFlowToken(flowToken *string) {
+	w.FlowToken = flowToken
+	w.require(whatsAppSendTemplateButtonFlowFieldFlowToken)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateButtonFlow) SetData(data map[string]any) {
+	w.Data = data
+	w.require(whatsAppSendTemplateButtonFlowFieldData)
+}
+
+func (w *WhatsAppSendTemplateButtonFlow) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateButtonFlow
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppSendTemplateButtonFlow(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppSendTemplateButtonFlow) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateButtonFlow
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppSendTemplateButtonFlow) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Values of a button that shows several products. Consumed in `template.buttons` by `whatsapp_messages_send`.
+var (
+	whatsAppSendTemplateButtonMultiProductFieldThumbnailProductRetailerID = big.NewInt(1 << 0)
+	whatsAppSendTemplateButtonMultiProductFieldSections                   = big.NewInt(1 << 1)
+)
+
+type WhatsAppSendTemplateButtonMultiProduct struct {
+	// Retailer ID of the product shown as the button's thumbnail.
+	ThumbnailProductRetailerID *string `json:"thumbnail_product_retailer_id,omitempty" url:"thumbnail_product_retailer_id,omitempty"`
+	// Product sections shown by the button.
+	Sections []map[string]any `json:"sections" url:"sections"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WhatsAppSendTemplateButtonMultiProduct) GetThumbnailProductRetailerID() *string {
+	if w == nil {
+		return nil
+	}
+	return w.ThumbnailProductRetailerID
+}
+
+func (w *WhatsAppSendTemplateButtonMultiProduct) GetSections() []map[string]any {
+	if w == nil {
+		return nil
+	}
+	return w.Sections
+}
+
+func (w *WhatsAppSendTemplateButtonMultiProduct) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppSendTemplateButtonMultiProduct) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetThumbnailProductRetailerID sets the ThumbnailProductRetailerID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateButtonMultiProduct) SetThumbnailProductRetailerID(thumbnailProductRetailerID *string) {
+	w.ThumbnailProductRetailerID = thumbnailProductRetailerID
+	w.require(whatsAppSendTemplateButtonMultiProductFieldThumbnailProductRetailerID)
+}
+
+// SetSections sets the Sections field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateButtonMultiProduct) SetSections(sections []map[string]any) {
+	w.Sections = sections
+	w.require(whatsAppSendTemplateButtonMultiProductFieldSections)
+}
+
+func (w *WhatsAppSendTemplateButtonMultiProduct) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateButtonMultiProduct
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppSendTemplateButtonMultiProduct(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppSendTemplateButtonMultiProduct) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateButtonMultiProduct
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppSendTemplateButtonMultiProduct) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Values of a button that shows order details. Consumed in `template.buttons` by `whatsapp_messages_send`.
+var (
+	whatsAppSendTemplateButtonOrderDetailsFieldAction = big.NewInt(1 << 0)
+)
+
+type WhatsAppSendTemplateButtonOrderDetails struct {
+	// Order details shown by the button.
+	Action map[string]any `json:"action" url:"action"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WhatsAppSendTemplateButtonOrderDetails) GetAction() map[string]any {
+	if w == nil {
+		return nil
+	}
+	return w.Action
+}
+
+func (w *WhatsAppSendTemplateButtonOrderDetails) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppSendTemplateButtonOrderDetails) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetAction sets the Action field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateButtonOrderDetails) SetAction(action map[string]any) {
+	w.Action = action
+	w.require(whatsAppSendTemplateButtonOrderDetailsFieldAction)
+}
+
+func (w *WhatsAppSendTemplateButtonOrderDetails) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateButtonOrderDetails
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppSendTemplateButtonOrderDetails(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppSendTemplateButtonOrderDetails) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateButtonOrderDetails
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppSendTemplateButtonOrderDetails) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Dynamic value of a quick reply button. Consumed in `template.buttons` by `whatsapp_messages_send`.
+var (
+	whatsAppSendTemplateButtonQuickReplyFieldParameter = big.NewInt(1 << 0)
+)
+
+type WhatsAppSendTemplateButtonQuickReply struct {
+	// Dynamic value of the button. Must not begin with `wvx-ct:`, a prefix reserved for campaign buttons; such a request is rejected.
+	Parameter string `json:"parameter" url:"parameter"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WhatsAppSendTemplateButtonQuickReply) GetParameter() string {
+	if w == nil {
+		return ""
+	}
+	return w.Parameter
+}
+
+func (w *WhatsAppSendTemplateButtonQuickReply) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppSendTemplateButtonQuickReply) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetParameter sets the Parameter field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateButtonQuickReply) SetParameter(parameter string) {
+	w.Parameter = parameter
+	w.require(whatsAppSendTemplateButtonQuickReplyFieldParameter)
+}
+
+func (w *WhatsAppSendTemplateButtonQuickReply) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateButtonQuickReply
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppSendTemplateButtonQuickReply(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppSendTemplateButtonQuickReply) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateButtonQuickReply
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppSendTemplateButtonQuickReply) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Dynamic value of a URL button. Consumed in `template.buttons` by `whatsapp_messages_send`.
+var (
+	whatsAppSendTemplateButtonURLFieldParameter = big.NewInt(1 << 0)
+)
+
+type WhatsAppSendTemplateButtonURL struct {
+	// Value appended to the button's link.
+	Parameter string `json:"parameter" url:"parameter"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WhatsAppSendTemplateButtonURL) GetParameter() string {
+	if w == nil {
+		return ""
+	}
+	return w.Parameter
+}
+
+func (w *WhatsAppSendTemplateButtonURL) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppSendTemplateButtonURL) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetParameter sets the Parameter field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateButtonURL) SetParameter(parameter string) {
+	w.Parameter = parameter
+	w.require(whatsAppSendTemplateButtonURLFieldParameter)
+}
+
+func (w *WhatsAppSendTemplateButtonURL) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateButtonURL
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppSendTemplateButtonURL(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppSendTemplateButtonURL) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateButtonURL
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppSendTemplateButtonURL) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Values of a button that starts a voice call. Consumed in `template.buttons` by `whatsapp_messages_send`.
+var (
+	whatsAppSendTemplateButtonVoiceCallFieldCallValidityPeriod = big.NewInt(1 << 0)
+	whatsAppSendTemplateButtonVoiceCallFieldCallContextPayload = big.NewInt(1 << 1)
+)
+
+type WhatsAppSendTemplateButtonVoiceCall struct {
+	// How long the button stays valid.
+	CallValidityPeriod *int `json:"call_validity_period,omitempty" url:"call_validity_period,omitempty"`
+	// Context payload returned with a call started from the button.
+	CallContextPayload *string `json:"call_context_payload,omitempty" url:"call_context_payload,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WhatsAppSendTemplateButtonVoiceCall) GetCallValidityPeriod() *int {
+	if w == nil {
+		return nil
+	}
+	return w.CallValidityPeriod
+}
+
+func (w *WhatsAppSendTemplateButtonVoiceCall) GetCallContextPayload() *string {
+	if w == nil {
+		return nil
+	}
+	return w.CallContextPayload
+}
+
+func (w *WhatsAppSendTemplateButtonVoiceCall) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppSendTemplateButtonVoiceCall) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetCallValidityPeriod sets the CallValidityPeriod field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateButtonVoiceCall) SetCallValidityPeriod(callValidityPeriod *int) {
+	w.CallValidityPeriod = callValidityPeriod
+	w.require(whatsAppSendTemplateButtonVoiceCallFieldCallValidityPeriod)
+}
+
+// SetCallContextPayload sets the CallContextPayload field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateButtonVoiceCall) SetCallContextPayload(callContextPayload *string) {
+	w.CallContextPayload = callContextPayload
+	w.require(whatsAppSendTemplateButtonVoiceCallFieldCallContextPayload)
+}
+
+func (w *WhatsAppSendTemplateButtonVoiceCall) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateButtonVoiceCall
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppSendTemplateButtonVoiceCall(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppSendTemplateButtonVoiceCall) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateButtonVoiceCall
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppSendTemplateButtonVoiceCall) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
 }
 
 // Values for the cards of a carousel template, one entry per card of the template, in the template's card order. Send it only for a carousel template, and without `header` or `buttons`.
@@ -25173,42 +26232,247 @@ func (w WhatsAppSendTemplateCarouselCardsItemButtonsItemType) Ptr() *WhatsAppSen
 	return &w
 }
 
-// Header content, required only when the template's `header` component needs one. Each `type` requires specific fields and rejects the others, as listed in the `type` description. Consumed in `template.header` by `whatsapp_messages_send`.
+// Header content, required only when the template's `header` component needs one. Consumed in `template.header` by `whatsapp_messages_send`. The `type` field decides which other fields are required; each type rejects the fields of the others. Possible values:
+//
+// - `text` — Text header with a `{{1}}` placeholder. Requires `placeholder`.
+// - `text_named_parameters` — Text header with a named placeholder. Requires `parameter_name` and `text`.
+// - `image` — Image header. Requires `media_url`.
+// - `video` — Video header. Requires `media_url`.
+// - `document` — Document header. Requires `media_url` and `filename`.
+// - `location` — Location header. Requires `latitude` and `longitude`.
+type WhatsAppSendTemplateHeader struct {
+	Type                string
+	Text                *WhatsAppSendTemplateHeaderText
+	TextNamedParameters *WhatsAppSendTemplateHeaderTextNamedParameters
+	Image               *WhatsAppSendTemplateHeaderImage
+	Video               *WhatsAppSendTemplateHeaderVideo
+	Document            *WhatsAppSendTemplateHeaderDocument
+	Location            *WhatsAppSendTemplateHeaderLocation
+
+	rawJSON json.RawMessage
+}
+
+func (w *WhatsAppSendTemplateHeader) GetType() string {
+	if w == nil {
+		return ""
+	}
+	return w.Type
+}
+
+func (w *WhatsAppSendTemplateHeader) GetText() *WhatsAppSendTemplateHeaderText {
+	if w == nil {
+		return nil
+	}
+	return w.Text
+}
+
+func (w *WhatsAppSendTemplateHeader) GetTextNamedParameters() *WhatsAppSendTemplateHeaderTextNamedParameters {
+	if w == nil {
+		return nil
+	}
+	return w.TextNamedParameters
+}
+
+func (w *WhatsAppSendTemplateHeader) GetImage() *WhatsAppSendTemplateHeaderImage {
+	if w == nil {
+		return nil
+	}
+	return w.Image
+}
+
+func (w *WhatsAppSendTemplateHeader) GetVideo() *WhatsAppSendTemplateHeaderVideo {
+	if w == nil {
+		return nil
+	}
+	return w.Video
+}
+
+func (w *WhatsAppSendTemplateHeader) GetDocument() *WhatsAppSendTemplateHeaderDocument {
+	if w == nil {
+		return nil
+	}
+	return w.Document
+}
+
+func (w *WhatsAppSendTemplateHeader) GetLocation() *WhatsAppSendTemplateHeaderLocation {
+	if w == nil {
+		return nil
+	}
+	return w.Location
+}
+
+func (w *WhatsAppSendTemplateHeader) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	w.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", w)
+	}
+	switch unmarshaler.Type {
+	case "text":
+		value := new(WhatsAppSendTemplateHeaderText)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		w.Text = value
+	case "text_named_parameters":
+		value := new(WhatsAppSendTemplateHeaderTextNamedParameters)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		w.TextNamedParameters = value
+	case "image":
+		value := new(WhatsAppSendTemplateHeaderImage)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		w.Image = value
+	case "video":
+		value := new(WhatsAppSendTemplateHeaderVideo)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		w.Video = value
+	case "document":
+		value := new(WhatsAppSendTemplateHeaderDocument)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		w.Document = value
+	case "location":
+		value := new(WhatsAppSendTemplateHeaderLocation)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		w.Location = value
+	}
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w WhatsAppSendTemplateHeader) MarshalJSON() ([]byte, error) {
+	if err := w.validate(); err != nil {
+		return nil, err
+	}
+	if w.Text != nil {
+		return internal.MarshalJSONWithExtraProperty(w.Text, "type", "text")
+	}
+	if w.TextNamedParameters != nil {
+		return internal.MarshalJSONWithExtraProperty(w.TextNamedParameters, "type", "text_named_parameters")
+	}
+	if w.Image != nil {
+		return internal.MarshalJSONWithExtraProperty(w.Image, "type", "image")
+	}
+	if w.Video != nil {
+		return internal.MarshalJSONWithExtraProperty(w.Video, "type", "video")
+	}
+	if w.Document != nil {
+		return internal.MarshalJSONWithExtraProperty(w.Document, "type", "document")
+	}
+	if w.Location != nil {
+		return internal.MarshalJSONWithExtraProperty(w.Location, "type", "location")
+	}
+	if len(w.rawJSON) > 0 {
+		return w.rawJSON, nil
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", w)
+}
+
+type WhatsAppSendTemplateHeaderVisitor interface {
+	VisitText(*WhatsAppSendTemplateHeaderText) error
+	VisitTextNamedParameters(*WhatsAppSendTemplateHeaderTextNamedParameters) error
+	VisitImage(*WhatsAppSendTemplateHeaderImage) error
+	VisitVideo(*WhatsAppSendTemplateHeaderVideo) error
+	VisitDocument(*WhatsAppSendTemplateHeaderDocument) error
+	VisitLocation(*WhatsAppSendTemplateHeaderLocation) error
+}
+
+func (w *WhatsAppSendTemplateHeader) Accept(visitor WhatsAppSendTemplateHeaderVisitor) error {
+	if w.Text != nil {
+		return visitor.VisitText(w.Text)
+	}
+	if w.TextNamedParameters != nil {
+		return visitor.VisitTextNamedParameters(w.TextNamedParameters)
+	}
+	if w.Image != nil {
+		return visitor.VisitImage(w.Image)
+	}
+	if w.Video != nil {
+		return visitor.VisitVideo(w.Video)
+	}
+	if w.Document != nil {
+		return visitor.VisitDocument(w.Document)
+	}
+	if w.Location != nil {
+		return visitor.VisitLocation(w.Location)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", w)
+}
+
+func (w *WhatsAppSendTemplateHeader) validate() error {
+	if w == nil {
+		return fmt.Errorf("type %T is nil", w)
+	}
+	var fields []string
+	if w.Text != nil {
+		fields = append(fields, "text")
+	}
+	if w.TextNamedParameters != nil {
+		fields = append(fields, "text_named_parameters")
+	}
+	if w.Image != nil {
+		fields = append(fields, "image")
+	}
+	if w.Video != nil {
+		fields = append(fields, "video")
+	}
+	if w.Document != nil {
+		fields = append(fields, "document")
+	}
+	if w.Location != nil {
+		fields = append(fields, "location")
+	}
+	if len(fields) == 0 {
+		if w.Type != "" {
+			if len(w.rawJSON) > 0 {
+				return nil
+			}
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", w, w.Type)
+		}
+		return fmt.Errorf("type %T is empty", w)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", w, fields)
+	}
+	if w.Type != "" {
+		field := fields[0]
+		if w.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				w,
+				w.Type,
+				w,
+			)
+		}
+	}
+	return nil
+}
+
+// Document header content. Consumed in `template.header` by `whatsapp_messages_send`.
 var (
-	whatsAppSendTemplateHeaderFieldType          = big.NewInt(1 << 0)
-	whatsAppSendTemplateHeaderFieldPlaceholder   = big.NewInt(1 << 1)
-	whatsAppSendTemplateHeaderFieldMediaURL      = big.NewInt(1 << 2)
-	whatsAppSendTemplateHeaderFieldFilename      = big.NewInt(1 << 3)
-	whatsAppSendTemplateHeaderFieldLatitude      = big.NewInt(1 << 4)
-	whatsAppSendTemplateHeaderFieldLongitude     = big.NewInt(1 << 5)
-	whatsAppSendTemplateHeaderFieldParameterName = big.NewInt(1 << 6)
-	whatsAppSendTemplateHeaderFieldText          = big.NewInt(1 << 7)
+	whatsAppSendTemplateHeaderDocumentFieldMediaURL = big.NewInt(1 << 0)
+	whatsAppSendTemplateHeaderDocumentFieldFilename = big.NewInt(1 << 1)
 )
 
-type WhatsAppSendTemplateHeader struct {
-	// Header content type. Possible values:
-	//
-	// - `text` — Text header with a `{{1}}` placeholder. Requires `placeholder`.
-	// - `text_named_parameters` — Text header with a named placeholder. Requires `parameter_name` and `text`.
-	// - `image` — Image header. Requires `media_url`.
-	// - `video` — Video header. Requires `media_url`.
-	// - `document` — Document header. Requires `media_url` and `filename`.
-	// - `location` — Location header. Requires `latitude` and `longitude`.
-	Type WhatsAppSendTemplateHeaderType `json:"type" url:"type"`
-	// Value for a `text` header's `{{1}}` placeholder.
-	Placeholder *string `json:"placeholder,omitempty" url:"placeholder,omitempty"`
-	// Media URL for an `image`, `video`, or `document` header.
-	MediaURL *string `json:"media_url,omitempty" url:"media_url,omitempty"`
-	// Filename for a `document` header.
-	Filename *string `json:"filename,omitempty" url:"filename,omitempty"`
-	// Latitude for a `location` header.
-	Latitude *float64 `json:"latitude,omitempty" url:"latitude,omitempty"`
-	// Longitude for a `location` header.
-	Longitude *float64 `json:"longitude,omitempty" url:"longitude,omitempty"`
-	// Placeholder name for a `text_named_parameters` header.
-	ParameterName *string `json:"parameter_name,omitempty" url:"parameter_name,omitempty"`
-	// Value for a `text_named_parameters` header.
-	Text *string `json:"text,omitempty" url:"text,omitempty"`
+type WhatsAppSendTemplateHeaderDocument struct {
+	// URL of the header's document.
+	MediaURL string `json:"media_url" url:"media_url"`
+	// File name the recipient sees for the document.
+	Filename string `json:"filename" url:"filename"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -25217,139 +26481,55 @@ type WhatsAppSendTemplateHeader struct {
 	rawJSON         json.RawMessage
 }
 
-func (w *WhatsAppSendTemplateHeader) GetType() WhatsAppSendTemplateHeaderType {
+func (w *WhatsAppSendTemplateHeaderDocument) GetMediaURL() string {
 	if w == nil {
 		return ""
-	}
-	return w.Type
-}
-
-func (w *WhatsAppSendTemplateHeader) GetPlaceholder() *string {
-	if w == nil {
-		return nil
-	}
-	return w.Placeholder
-}
-
-func (w *WhatsAppSendTemplateHeader) GetMediaURL() *string {
-	if w == nil {
-		return nil
 	}
 	return w.MediaURL
 }
 
-func (w *WhatsAppSendTemplateHeader) GetFilename() *string {
+func (w *WhatsAppSendTemplateHeaderDocument) GetFilename() string {
 	if w == nil {
-		return nil
+		return ""
 	}
 	return w.Filename
 }
 
-func (w *WhatsAppSendTemplateHeader) GetLatitude() *float64 {
-	if w == nil {
-		return nil
-	}
-	return w.Latitude
-}
-
-func (w *WhatsAppSendTemplateHeader) GetLongitude() *float64 {
-	if w == nil {
-		return nil
-	}
-	return w.Longitude
-}
-
-func (w *WhatsAppSendTemplateHeader) GetParameterName() *string {
-	if w == nil {
-		return nil
-	}
-	return w.ParameterName
-}
-
-func (w *WhatsAppSendTemplateHeader) GetText() *string {
-	if w == nil {
-		return nil
-	}
-	return w.Text
-}
-
-func (w *WhatsAppSendTemplateHeader) GetExtraProperties() map[string]interface{} {
+func (w *WhatsAppSendTemplateHeaderDocument) GetExtraProperties() map[string]interface{} {
 	if w == nil {
 		return nil
 	}
 	return w.extraProperties
 }
 
-func (w *WhatsAppSendTemplateHeader) require(field *big.Int) {
+func (w *WhatsAppSendTemplateHeaderDocument) require(field *big.Int) {
 	if w.explicitFields == nil {
 		w.explicitFields = big.NewInt(0)
 	}
 	w.explicitFields.Or(w.explicitFields, field)
 }
 
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateHeader) SetType(type_ WhatsAppSendTemplateHeaderType) {
-	w.Type = type_
-	w.require(whatsAppSendTemplateHeaderFieldType)
-}
-
-// SetPlaceholder sets the Placeholder field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateHeader) SetPlaceholder(placeholder *string) {
-	w.Placeholder = placeholder
-	w.require(whatsAppSendTemplateHeaderFieldPlaceholder)
-}
-
 // SetMediaURL sets the MediaURL field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateHeader) SetMediaURL(mediaURL *string) {
+func (w *WhatsAppSendTemplateHeaderDocument) SetMediaURL(mediaURL string) {
 	w.MediaURL = mediaURL
-	w.require(whatsAppSendTemplateHeaderFieldMediaURL)
+	w.require(whatsAppSendTemplateHeaderDocumentFieldMediaURL)
 }
 
 // SetFilename sets the Filename field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateHeader) SetFilename(filename *string) {
+func (w *WhatsAppSendTemplateHeaderDocument) SetFilename(filename string) {
 	w.Filename = filename
-	w.require(whatsAppSendTemplateHeaderFieldFilename)
+	w.require(whatsAppSendTemplateHeaderDocumentFieldFilename)
 }
 
-// SetLatitude sets the Latitude field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateHeader) SetLatitude(latitude *float64) {
-	w.Latitude = latitude
-	w.require(whatsAppSendTemplateHeaderFieldLatitude)
-}
-
-// SetLongitude sets the Longitude field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateHeader) SetLongitude(longitude *float64) {
-	w.Longitude = longitude
-	w.require(whatsAppSendTemplateHeaderFieldLongitude)
-}
-
-// SetParameterName sets the ParameterName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateHeader) SetParameterName(parameterName *string) {
-	w.ParameterName = parameterName
-	w.require(whatsAppSendTemplateHeaderFieldParameterName)
-}
-
-// SetText sets the Text field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (w *WhatsAppSendTemplateHeader) SetText(text *string) {
-	w.Text = text
-	w.require(whatsAppSendTemplateHeaderFieldText)
-}
-
-func (w *WhatsAppSendTemplateHeader) UnmarshalJSON(data []byte) error {
-	type unmarshaler WhatsAppSendTemplateHeader
+func (w *WhatsAppSendTemplateHeaderDocument) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateHeaderDocument
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*w = WhatsAppSendTemplateHeader(value)
+	*w = WhatsAppSendTemplateHeaderDocument(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *w)
 	if err != nil {
 		return err
@@ -25359,8 +26539,8 @@ func (w *WhatsAppSendTemplateHeader) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (w *WhatsAppSendTemplateHeader) MarshalJSON() ([]byte, error) {
-	type embed WhatsAppSendTemplateHeader
+func (w *WhatsAppSendTemplateHeaderDocument) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateHeaderDocument
 	var marshaler = struct {
 		embed
 	}{
@@ -25370,7 +26550,7 @@ func (w *WhatsAppSendTemplateHeader) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (w *WhatsAppSendTemplateHeader) String() string {
+func (w *WhatsAppSendTemplateHeaderDocument) String() string {
 	if w == nil {
 		return "<nil>"
 	}
@@ -25385,46 +26565,468 @@ func (w *WhatsAppSendTemplateHeader) String() string {
 	return fmt.Sprintf("%#v", w)
 }
 
-// Header content type. Possible values:
-//
-// - `text` — Text header with a `{{1}}` placeholder. Requires `placeholder`.
-// - `text_named_parameters` — Text header with a named placeholder. Requires `parameter_name` and `text`.
-// - `image` — Image header. Requires `media_url`.
-// - `video` — Video header. Requires `media_url`.
-// - `document` — Document header. Requires `media_url` and `filename`.
-// - `location` — Location header. Requires `latitude` and `longitude`.
-type WhatsAppSendTemplateHeaderType string
-
-const (
-	WhatsAppSendTemplateHeaderTypeText                WhatsAppSendTemplateHeaderType = "text"
-	WhatsAppSendTemplateHeaderTypeTextNamedParameters WhatsAppSendTemplateHeaderType = "text_named_parameters"
-	WhatsAppSendTemplateHeaderTypeImage               WhatsAppSendTemplateHeaderType = "image"
-	WhatsAppSendTemplateHeaderTypeVideo               WhatsAppSendTemplateHeaderType = "video"
-	WhatsAppSendTemplateHeaderTypeDocument            WhatsAppSendTemplateHeaderType = "document"
-	WhatsAppSendTemplateHeaderTypeLocation            WhatsAppSendTemplateHeaderType = "location"
+// Image header content. Consumed in `template.header` by `whatsapp_messages_send`.
+var (
+	whatsAppSendTemplateHeaderImageFieldMediaURL = big.NewInt(1 << 0)
 )
 
-func NewWhatsAppSendTemplateHeaderTypeFromString(s string) (WhatsAppSendTemplateHeaderType, error) {
-	switch s {
-	case "text":
-		return WhatsAppSendTemplateHeaderTypeText, nil
-	case "text_named_parameters":
-		return WhatsAppSendTemplateHeaderTypeTextNamedParameters, nil
-	case "image":
-		return WhatsAppSendTemplateHeaderTypeImage, nil
-	case "video":
-		return WhatsAppSendTemplateHeaderTypeVideo, nil
-	case "document":
-		return WhatsAppSendTemplateHeaderTypeDocument, nil
-	case "location":
-		return WhatsAppSendTemplateHeaderTypeLocation, nil
-	}
-	var t WhatsAppSendTemplateHeaderType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
+type WhatsAppSendTemplateHeaderImage struct {
+	// URL of the header's image.
+	MediaURL string `json:"media_url" url:"media_url"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
 }
 
-func (w WhatsAppSendTemplateHeaderType) Ptr() *WhatsAppSendTemplateHeaderType {
-	return &w
+func (w *WhatsAppSendTemplateHeaderImage) GetMediaURL() string {
+	if w == nil {
+		return ""
+	}
+	return w.MediaURL
+}
+
+func (w *WhatsAppSendTemplateHeaderImage) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppSendTemplateHeaderImage) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetMediaURL sets the MediaURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateHeaderImage) SetMediaURL(mediaURL string) {
+	w.MediaURL = mediaURL
+	w.require(whatsAppSendTemplateHeaderImageFieldMediaURL)
+}
+
+func (w *WhatsAppSendTemplateHeaderImage) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateHeaderImage
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppSendTemplateHeaderImage(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppSendTemplateHeaderImage) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateHeaderImage
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppSendTemplateHeaderImage) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Location header content. Consumed in `template.header` by `whatsapp_messages_send`.
+var (
+	whatsAppSendTemplateHeaderLocationFieldLatitude  = big.NewInt(1 << 0)
+	whatsAppSendTemplateHeaderLocationFieldLongitude = big.NewInt(1 << 1)
+)
+
+type WhatsAppSendTemplateHeaderLocation struct {
+	// Latitude of the location, in degrees.
+	Latitude float64 `json:"latitude" url:"latitude"`
+	// Longitude of the location, in degrees.
+	Longitude float64 `json:"longitude" url:"longitude"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WhatsAppSendTemplateHeaderLocation) GetLatitude() float64 {
+	if w == nil {
+		return 0
+	}
+	return w.Latitude
+}
+
+func (w *WhatsAppSendTemplateHeaderLocation) GetLongitude() float64 {
+	if w == nil {
+		return 0
+	}
+	return w.Longitude
+}
+
+func (w *WhatsAppSendTemplateHeaderLocation) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppSendTemplateHeaderLocation) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetLatitude sets the Latitude field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateHeaderLocation) SetLatitude(latitude float64) {
+	w.Latitude = latitude
+	w.require(whatsAppSendTemplateHeaderLocationFieldLatitude)
+}
+
+// SetLongitude sets the Longitude field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateHeaderLocation) SetLongitude(longitude float64) {
+	w.Longitude = longitude
+	w.require(whatsAppSendTemplateHeaderLocationFieldLongitude)
+}
+
+func (w *WhatsAppSendTemplateHeaderLocation) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateHeaderLocation
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppSendTemplateHeaderLocation(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppSendTemplateHeaderLocation) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateHeaderLocation
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppSendTemplateHeaderLocation) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Text header content with a `{{1}}` placeholder. Consumed in `template.header` by `whatsapp_messages_send`.
+var (
+	whatsAppSendTemplateHeaderTextFieldPlaceholder = big.NewInt(1 << 0)
+)
+
+type WhatsAppSendTemplateHeaderText struct {
+	// Value for the header's `{{1}}` placeholder.
+	Placeholder string `json:"placeholder" url:"placeholder"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WhatsAppSendTemplateHeaderText) GetPlaceholder() string {
+	if w == nil {
+		return ""
+	}
+	return w.Placeholder
+}
+
+func (w *WhatsAppSendTemplateHeaderText) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppSendTemplateHeaderText) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetPlaceholder sets the Placeholder field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateHeaderText) SetPlaceholder(placeholder string) {
+	w.Placeholder = placeholder
+	w.require(whatsAppSendTemplateHeaderTextFieldPlaceholder)
+}
+
+func (w *WhatsAppSendTemplateHeaderText) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateHeaderText
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppSendTemplateHeaderText(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppSendTemplateHeaderText) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateHeaderText
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppSendTemplateHeaderText) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Text header content with a named placeholder. Consumed in `template.header` by `whatsapp_messages_send`.
+var (
+	whatsAppSendTemplateHeaderTextNamedParametersFieldParameterName = big.NewInt(1 << 0)
+	whatsAppSendTemplateHeaderTextNamedParametersFieldText          = big.NewInt(1 << 1)
+)
+
+type WhatsAppSendTemplateHeaderTextNamedParameters struct {
+	// Name of the header's named placeholder.
+	ParameterName string `json:"parameter_name" url:"parameter_name"`
+	// Value for the header's named placeholder.
+	Text string `json:"text" url:"text"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WhatsAppSendTemplateHeaderTextNamedParameters) GetParameterName() string {
+	if w == nil {
+		return ""
+	}
+	return w.ParameterName
+}
+
+func (w *WhatsAppSendTemplateHeaderTextNamedParameters) GetText() string {
+	if w == nil {
+		return ""
+	}
+	return w.Text
+}
+
+func (w *WhatsAppSendTemplateHeaderTextNamedParameters) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppSendTemplateHeaderTextNamedParameters) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetParameterName sets the ParameterName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateHeaderTextNamedParameters) SetParameterName(parameterName string) {
+	w.ParameterName = parameterName
+	w.require(whatsAppSendTemplateHeaderTextNamedParametersFieldParameterName)
+}
+
+// SetText sets the Text field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateHeaderTextNamedParameters) SetText(text string) {
+	w.Text = text
+	w.require(whatsAppSendTemplateHeaderTextNamedParametersFieldText)
+}
+
+func (w *WhatsAppSendTemplateHeaderTextNamedParameters) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateHeaderTextNamedParameters
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppSendTemplateHeaderTextNamedParameters(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppSendTemplateHeaderTextNamedParameters) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateHeaderTextNamedParameters
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppSendTemplateHeaderTextNamedParameters) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Video header content. Consumed in `template.header` by `whatsapp_messages_send`.
+var (
+	whatsAppSendTemplateHeaderVideoFieldMediaURL = big.NewInt(1 << 0)
+)
+
+type WhatsAppSendTemplateHeaderVideo struct {
+	// URL of the header's video.
+	MediaURL string `json:"media_url" url:"media_url"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WhatsAppSendTemplateHeaderVideo) GetMediaURL() string {
+	if w == nil {
+		return ""
+	}
+	return w.MediaURL
+}
+
+func (w *WhatsAppSendTemplateHeaderVideo) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppSendTemplateHeaderVideo) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetMediaURL sets the MediaURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateHeaderVideo) SetMediaURL(mediaURL string) {
+	w.MediaURL = mediaURL
+	w.require(whatsAppSendTemplateHeaderVideoFieldMediaURL)
+}
+
+func (w *WhatsAppSendTemplateHeaderVideo) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateHeaderVideo
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppSendTemplateHeaderVideo(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppSendTemplateHeaderVideo) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateHeaderVideo
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppSendTemplateHeaderVideo) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
 }
 
 // Content of a message without a template that is text. Consumed in `content` of [Send a WhatsApp message](https://docs.wavix.com/api-reference/whatsapp/send-a-whatsapp-message).
@@ -28843,7 +30445,7 @@ var (
 )
 
 type WhatsAppTemplateCreateRequest struct {
-	// Template name, made of lowercase letters, digits, and underscores, up to 512 characters.
+	// Template name, made of letters, digits, and underscores, up to 512 characters. The API stores the name in lowercase.
 	Name string `json:"name" url:"name"`
 	// Template language code, such as `en` or `en_US`.
 	Language string `json:"language" url:"language"`

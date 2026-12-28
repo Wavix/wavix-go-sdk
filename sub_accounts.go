@@ -460,10 +460,10 @@ var (
 )
 
 type SubOrganizationResponseDefaultDestinations struct {
-	// Inbound messages webhook URL.
-	SmsEndpoint string `json:"sms_endpoint" url:"sms_endpoint"`
-	// Delivery report webhook URL.
-	DlrEndpoint string `json:"dlr_endpoint" url:"dlr_endpoint"`
+	// Inbound messages webhook URL. An empty string means the URL isn't set.
+	SmsEndpoint *SubOrganizationResponseDefaultDestinationsSmsEndpoint `json:"sms_endpoint" url:"sms_endpoint"`
+	// Delivery report webhook URL. An empty string means the URL isn't set.
+	DlrEndpoint *SubOrganizationResponseDefaultDestinationsDlrEndpoint `json:"dlr_endpoint" url:"dlr_endpoint"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -472,16 +472,16 @@ type SubOrganizationResponseDefaultDestinations struct {
 	rawJSON         json.RawMessage
 }
 
-func (s *SubOrganizationResponseDefaultDestinations) GetSmsEndpoint() string {
+func (s *SubOrganizationResponseDefaultDestinations) GetSmsEndpoint() *SubOrganizationResponseDefaultDestinationsSmsEndpoint {
 	if s == nil {
-		return ""
+		return nil
 	}
 	return s.SmsEndpoint
 }
 
-func (s *SubOrganizationResponseDefaultDestinations) GetDlrEndpoint() string {
+func (s *SubOrganizationResponseDefaultDestinations) GetDlrEndpoint() *SubOrganizationResponseDefaultDestinationsDlrEndpoint {
 	if s == nil {
-		return ""
+		return nil
 	}
 	return s.DlrEndpoint
 }
@@ -502,14 +502,14 @@ func (s *SubOrganizationResponseDefaultDestinations) require(field *big.Int) {
 
 // SetSmsEndpoint sets the SmsEndpoint field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SubOrganizationResponseDefaultDestinations) SetSmsEndpoint(smsEndpoint string) {
+func (s *SubOrganizationResponseDefaultDestinations) SetSmsEndpoint(smsEndpoint *SubOrganizationResponseDefaultDestinationsSmsEndpoint) {
 	s.SmsEndpoint = smsEndpoint
 	s.require(subOrganizationResponseDefaultDestinationsFieldSmsEndpoint)
 }
 
 // SetDlrEndpoint sets the DlrEndpoint field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SubOrganizationResponseDefaultDestinations) SetDlrEndpoint(dlrEndpoint string) {
+func (s *SubOrganizationResponseDefaultDestinations) SetDlrEndpoint(dlrEndpoint *SubOrganizationResponseDefaultDestinationsDlrEndpoint) {
 	s.DlrEndpoint = dlrEndpoint
 	s.require(subOrganizationResponseDefaultDestinationsFieldDlrEndpoint)
 }
@@ -554,6 +554,170 @@ func (s *SubOrganizationResponseDefaultDestinations) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", s)
+}
+
+// Delivery report webhook URL. An empty string means the URL isn't set.
+type SubOrganizationResponseDefaultDestinationsDlrEndpoint struct {
+	String                                                   string
+	SubOrganizationResponseDefaultDestinationsDlrEndpointOne SubOrganizationResponseDefaultDestinationsDlrEndpointOne
+
+	typ string
+}
+
+func (s *SubOrganizationResponseDefaultDestinationsDlrEndpoint) GetString() string {
+	if s == nil {
+		return ""
+	}
+	return s.String
+}
+
+func (s *SubOrganizationResponseDefaultDestinationsDlrEndpoint) GetSubOrganizationResponseDefaultDestinationsDlrEndpointOne() SubOrganizationResponseDefaultDestinationsDlrEndpointOne {
+	if s == nil {
+		return ""
+	}
+	return s.SubOrganizationResponseDefaultDestinationsDlrEndpointOne
+}
+
+func (s *SubOrganizationResponseDefaultDestinationsDlrEndpoint) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		s.typ = "String"
+		s.String = valueString
+		return nil
+	}
+	var valueSubOrganizationResponseDefaultDestinationsDlrEndpointOne SubOrganizationResponseDefaultDestinationsDlrEndpointOne
+	if err := json.Unmarshal(data, &valueSubOrganizationResponseDefaultDestinationsDlrEndpointOne); err == nil {
+		s.typ = "SubOrganizationResponseDefaultDestinationsDlrEndpointOne"
+		s.SubOrganizationResponseDefaultDestinationsDlrEndpointOne = valueSubOrganizationResponseDefaultDestinationsDlrEndpointOne
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, s)
+}
+
+func (s SubOrganizationResponseDefaultDestinationsDlrEndpoint) MarshalJSON() ([]byte, error) {
+	if s.typ == "String" || s.String != "" {
+		return json.Marshal(s.String)
+	}
+	if s.typ == "SubOrganizationResponseDefaultDestinationsDlrEndpointOne" || s.SubOrganizationResponseDefaultDestinationsDlrEndpointOne != "" {
+		return json.Marshal(s.SubOrganizationResponseDefaultDestinationsDlrEndpointOne)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type SubOrganizationResponseDefaultDestinationsDlrEndpointVisitor interface {
+	VisitString(string) error
+	VisitSubOrganizationResponseDefaultDestinationsDlrEndpointOne(SubOrganizationResponseDefaultDestinationsDlrEndpointOne) error
+}
+
+func (s *SubOrganizationResponseDefaultDestinationsDlrEndpoint) Accept(visitor SubOrganizationResponseDefaultDestinationsDlrEndpointVisitor) error {
+	if s.typ == "String" || s.String != "" {
+		return visitor.VisitString(s.String)
+	}
+	if s.typ == "SubOrganizationResponseDefaultDestinationsDlrEndpointOne" || s.SubOrganizationResponseDefaultDestinationsDlrEndpointOne != "" {
+		return visitor.VisitSubOrganizationResponseDefaultDestinationsDlrEndpointOne(s.SubOrganizationResponseDefaultDestinationsDlrEndpointOne)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type SubOrganizationResponseDefaultDestinationsDlrEndpointOne string
+
+const (
+	SubOrganizationResponseDefaultDestinationsDlrEndpointOneEmpty SubOrganizationResponseDefaultDestinationsDlrEndpointOne = ""
+)
+
+func NewSubOrganizationResponseDefaultDestinationsDlrEndpointOneFromString(s string) (SubOrganizationResponseDefaultDestinationsDlrEndpointOne, error) {
+	switch s {
+	case "":
+		return SubOrganizationResponseDefaultDestinationsDlrEndpointOneEmpty, nil
+	}
+	var t SubOrganizationResponseDefaultDestinationsDlrEndpointOne
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SubOrganizationResponseDefaultDestinationsDlrEndpointOne) Ptr() *SubOrganizationResponseDefaultDestinationsDlrEndpointOne {
+	return &s
+}
+
+// Inbound messages webhook URL. An empty string means the URL isn't set.
+type SubOrganizationResponseDefaultDestinationsSmsEndpoint struct {
+	String                                                   string
+	SubOrganizationResponseDefaultDestinationsSmsEndpointOne SubOrganizationResponseDefaultDestinationsSmsEndpointOne
+
+	typ string
+}
+
+func (s *SubOrganizationResponseDefaultDestinationsSmsEndpoint) GetString() string {
+	if s == nil {
+		return ""
+	}
+	return s.String
+}
+
+func (s *SubOrganizationResponseDefaultDestinationsSmsEndpoint) GetSubOrganizationResponseDefaultDestinationsSmsEndpointOne() SubOrganizationResponseDefaultDestinationsSmsEndpointOne {
+	if s == nil {
+		return ""
+	}
+	return s.SubOrganizationResponseDefaultDestinationsSmsEndpointOne
+}
+
+func (s *SubOrganizationResponseDefaultDestinationsSmsEndpoint) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		s.typ = "String"
+		s.String = valueString
+		return nil
+	}
+	var valueSubOrganizationResponseDefaultDestinationsSmsEndpointOne SubOrganizationResponseDefaultDestinationsSmsEndpointOne
+	if err := json.Unmarshal(data, &valueSubOrganizationResponseDefaultDestinationsSmsEndpointOne); err == nil {
+		s.typ = "SubOrganizationResponseDefaultDestinationsSmsEndpointOne"
+		s.SubOrganizationResponseDefaultDestinationsSmsEndpointOne = valueSubOrganizationResponseDefaultDestinationsSmsEndpointOne
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, s)
+}
+
+func (s SubOrganizationResponseDefaultDestinationsSmsEndpoint) MarshalJSON() ([]byte, error) {
+	if s.typ == "String" || s.String != "" {
+		return json.Marshal(s.String)
+	}
+	if s.typ == "SubOrganizationResponseDefaultDestinationsSmsEndpointOne" || s.SubOrganizationResponseDefaultDestinationsSmsEndpointOne != "" {
+		return json.Marshal(s.SubOrganizationResponseDefaultDestinationsSmsEndpointOne)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type SubOrganizationResponseDefaultDestinationsSmsEndpointVisitor interface {
+	VisitString(string) error
+	VisitSubOrganizationResponseDefaultDestinationsSmsEndpointOne(SubOrganizationResponseDefaultDestinationsSmsEndpointOne) error
+}
+
+func (s *SubOrganizationResponseDefaultDestinationsSmsEndpoint) Accept(visitor SubOrganizationResponseDefaultDestinationsSmsEndpointVisitor) error {
+	if s.typ == "String" || s.String != "" {
+		return visitor.VisitString(s.String)
+	}
+	if s.typ == "SubOrganizationResponseDefaultDestinationsSmsEndpointOne" || s.SubOrganizationResponseDefaultDestinationsSmsEndpointOne != "" {
+		return visitor.VisitSubOrganizationResponseDefaultDestinationsSmsEndpointOne(s.SubOrganizationResponseDefaultDestinationsSmsEndpointOne)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type SubOrganizationResponseDefaultDestinationsSmsEndpointOne string
+
+const (
+	SubOrganizationResponseDefaultDestinationsSmsEndpointOneEmpty SubOrganizationResponseDefaultDestinationsSmsEndpointOne = ""
+)
+
+func NewSubOrganizationResponseDefaultDestinationsSmsEndpointOneFromString(s string) (SubOrganizationResponseDefaultDestinationsSmsEndpointOne, error) {
+	switch s {
+	case "":
+		return SubOrganizationResponseDefaultDestinationsSmsEndpointOneEmpty, nil
+	}
+	var t SubOrganizationResponseDefaultDestinationsSmsEndpointOne
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SubOrganizationResponseDefaultDestinationsSmsEndpointOne) Ptr() *SubOrganizationResponseDefaultDestinationsSmsEndpointOne {
+	return &s
 }
 
 // Status of the subaccount. One of `enabled` (the subaccount is active and can be used) or `disabled` (the subaccount is suspended).
@@ -799,10 +963,10 @@ var (
 )
 
 type SubOrganizationWithSecretDefaultDestinations struct {
-	// Inbound messages webhook URL.
-	SmsEndpoint string `json:"sms_endpoint" url:"sms_endpoint"`
-	// Delivery report webhook URL.
-	DlrEndpoint string `json:"dlr_endpoint" url:"dlr_endpoint"`
+	// Inbound messages webhook URL. An empty string means the URL isn't set.
+	SmsEndpoint *SubOrganizationWithSecretDefaultDestinationsSmsEndpoint `json:"sms_endpoint" url:"sms_endpoint"`
+	// Delivery report webhook URL. An empty string means the URL isn't set.
+	DlrEndpoint *SubOrganizationWithSecretDefaultDestinationsDlrEndpoint `json:"dlr_endpoint" url:"dlr_endpoint"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -811,16 +975,16 @@ type SubOrganizationWithSecretDefaultDestinations struct {
 	rawJSON         json.RawMessage
 }
 
-func (s *SubOrganizationWithSecretDefaultDestinations) GetSmsEndpoint() string {
+func (s *SubOrganizationWithSecretDefaultDestinations) GetSmsEndpoint() *SubOrganizationWithSecretDefaultDestinationsSmsEndpoint {
 	if s == nil {
-		return ""
+		return nil
 	}
 	return s.SmsEndpoint
 }
 
-func (s *SubOrganizationWithSecretDefaultDestinations) GetDlrEndpoint() string {
+func (s *SubOrganizationWithSecretDefaultDestinations) GetDlrEndpoint() *SubOrganizationWithSecretDefaultDestinationsDlrEndpoint {
 	if s == nil {
-		return ""
+		return nil
 	}
 	return s.DlrEndpoint
 }
@@ -841,14 +1005,14 @@ func (s *SubOrganizationWithSecretDefaultDestinations) require(field *big.Int) {
 
 // SetSmsEndpoint sets the SmsEndpoint field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SubOrganizationWithSecretDefaultDestinations) SetSmsEndpoint(smsEndpoint string) {
+func (s *SubOrganizationWithSecretDefaultDestinations) SetSmsEndpoint(smsEndpoint *SubOrganizationWithSecretDefaultDestinationsSmsEndpoint) {
 	s.SmsEndpoint = smsEndpoint
 	s.require(subOrganizationWithSecretDefaultDestinationsFieldSmsEndpoint)
 }
 
 // SetDlrEndpoint sets the DlrEndpoint field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SubOrganizationWithSecretDefaultDestinations) SetDlrEndpoint(dlrEndpoint string) {
+func (s *SubOrganizationWithSecretDefaultDestinations) SetDlrEndpoint(dlrEndpoint *SubOrganizationWithSecretDefaultDestinationsDlrEndpoint) {
 	s.DlrEndpoint = dlrEndpoint
 	s.require(subOrganizationWithSecretDefaultDestinationsFieldDlrEndpoint)
 }
@@ -893,6 +1057,170 @@ func (s *SubOrganizationWithSecretDefaultDestinations) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", s)
+}
+
+// Delivery report webhook URL. An empty string means the URL isn't set.
+type SubOrganizationWithSecretDefaultDestinationsDlrEndpoint struct {
+	String                                                     string
+	SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne
+
+	typ string
+}
+
+func (s *SubOrganizationWithSecretDefaultDestinationsDlrEndpoint) GetString() string {
+	if s == nil {
+		return ""
+	}
+	return s.String
+}
+
+func (s *SubOrganizationWithSecretDefaultDestinationsDlrEndpoint) GetSubOrganizationWithSecretDefaultDestinationsDlrEndpointOne() SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne {
+	if s == nil {
+		return ""
+	}
+	return s.SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne
+}
+
+func (s *SubOrganizationWithSecretDefaultDestinationsDlrEndpoint) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		s.typ = "String"
+		s.String = valueString
+		return nil
+	}
+	var valueSubOrganizationWithSecretDefaultDestinationsDlrEndpointOne SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne
+	if err := json.Unmarshal(data, &valueSubOrganizationWithSecretDefaultDestinationsDlrEndpointOne); err == nil {
+		s.typ = "SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne"
+		s.SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne = valueSubOrganizationWithSecretDefaultDestinationsDlrEndpointOne
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, s)
+}
+
+func (s SubOrganizationWithSecretDefaultDestinationsDlrEndpoint) MarshalJSON() ([]byte, error) {
+	if s.typ == "String" || s.String != "" {
+		return json.Marshal(s.String)
+	}
+	if s.typ == "SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne" || s.SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne != "" {
+		return json.Marshal(s.SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type SubOrganizationWithSecretDefaultDestinationsDlrEndpointVisitor interface {
+	VisitString(string) error
+	VisitSubOrganizationWithSecretDefaultDestinationsDlrEndpointOne(SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne) error
+}
+
+func (s *SubOrganizationWithSecretDefaultDestinationsDlrEndpoint) Accept(visitor SubOrganizationWithSecretDefaultDestinationsDlrEndpointVisitor) error {
+	if s.typ == "String" || s.String != "" {
+		return visitor.VisitString(s.String)
+	}
+	if s.typ == "SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne" || s.SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne != "" {
+		return visitor.VisitSubOrganizationWithSecretDefaultDestinationsDlrEndpointOne(s.SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne string
+
+const (
+	SubOrganizationWithSecretDefaultDestinationsDlrEndpointOneEmpty SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne = ""
+)
+
+func NewSubOrganizationWithSecretDefaultDestinationsDlrEndpointOneFromString(s string) (SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne, error) {
+	switch s {
+	case "":
+		return SubOrganizationWithSecretDefaultDestinationsDlrEndpointOneEmpty, nil
+	}
+	var t SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne) Ptr() *SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne {
+	return &s
+}
+
+// Inbound messages webhook URL. An empty string means the URL isn't set.
+type SubOrganizationWithSecretDefaultDestinationsSmsEndpoint struct {
+	String                                                     string
+	SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne
+
+	typ string
+}
+
+func (s *SubOrganizationWithSecretDefaultDestinationsSmsEndpoint) GetString() string {
+	if s == nil {
+		return ""
+	}
+	return s.String
+}
+
+func (s *SubOrganizationWithSecretDefaultDestinationsSmsEndpoint) GetSubOrganizationWithSecretDefaultDestinationsSmsEndpointOne() SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne {
+	if s == nil {
+		return ""
+	}
+	return s.SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne
+}
+
+func (s *SubOrganizationWithSecretDefaultDestinationsSmsEndpoint) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		s.typ = "String"
+		s.String = valueString
+		return nil
+	}
+	var valueSubOrganizationWithSecretDefaultDestinationsSmsEndpointOne SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne
+	if err := json.Unmarshal(data, &valueSubOrganizationWithSecretDefaultDestinationsSmsEndpointOne); err == nil {
+		s.typ = "SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne"
+		s.SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne = valueSubOrganizationWithSecretDefaultDestinationsSmsEndpointOne
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, s)
+}
+
+func (s SubOrganizationWithSecretDefaultDestinationsSmsEndpoint) MarshalJSON() ([]byte, error) {
+	if s.typ == "String" || s.String != "" {
+		return json.Marshal(s.String)
+	}
+	if s.typ == "SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne" || s.SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne != "" {
+		return json.Marshal(s.SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type SubOrganizationWithSecretDefaultDestinationsSmsEndpointVisitor interface {
+	VisitString(string) error
+	VisitSubOrganizationWithSecretDefaultDestinationsSmsEndpointOne(SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne) error
+}
+
+func (s *SubOrganizationWithSecretDefaultDestinationsSmsEndpoint) Accept(visitor SubOrganizationWithSecretDefaultDestinationsSmsEndpointVisitor) error {
+	if s.typ == "String" || s.String != "" {
+		return visitor.VisitString(s.String)
+	}
+	if s.typ == "SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne" || s.SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne != "" {
+		return visitor.VisitSubOrganizationWithSecretDefaultDestinationsSmsEndpointOne(s.SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne string
+
+const (
+	SubOrganizationWithSecretDefaultDestinationsSmsEndpointOneEmpty SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne = ""
+)
+
+func NewSubOrganizationWithSecretDefaultDestinationsSmsEndpointOneFromString(s string) (SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne, error) {
+	switch s {
+	case "":
+		return SubOrganizationWithSecretDefaultDestinationsSmsEndpointOneEmpty, nil
+	}
+	var t SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne) Ptr() *SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne {
+	return &s
 }
 
 // Status of the subaccount. One of `enabled` (the subaccount is active and can be used) or `disabled` (the subaccount is suspended).

@@ -100,7 +100,7 @@ func TestSmsAndMmsMessagesListWithWireMock(
 				"2023-04-13",
 			),
 		),
-		Type: "outbound",
+		Type: smsandmms.ListMessagesRequestTypeInbound,
 		From: v3.String(
 			"15072429497",
 		),
@@ -126,7 +126,7 @@ func TestSmsAndMmsMessagesListWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestSmsAndMmsMessagesListWithWireMock", "GET", "/v3/messages", map[string]interface{}{"sent_after": "2023-04-10", "sent_before": "2023-04-13", "type": "outbound", "from": "15072429497", "to": "16419252149", "tag": "campaignX", "page": "2", "per_page": "50"}, 1)
+	VerifyRequestCount(t, "TestSmsAndMmsMessagesListWithWireMock", "GET", "/v3/messages", map[string]interface{}{"sent_after": "2023-04-10", "sent_before": "2023-04-13", "type": "inbound", "from": "15072429497", "to": "16419252149", "tag": "campaignX", "page": "2", "per_page": "50"}, 1)
 }
 
 func TestSmsAndMmsMessagesSendWithWireMock(
@@ -212,7 +212,7 @@ func TestSmsAndMmsMessagesListAllWithWireMock(
 		SentBefore: v3.String(
 			"2023-04-13T23:59:59",
 		),
-		Type: "outbound",
+		Type: smsandmms.ListAllMessagesRequestTypeInbound,
 		From: v3.String(
 			"15072429497",
 		),
@@ -232,5 +232,5 @@ func TestSmsAndMmsMessagesListAllWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestSmsAndMmsMessagesListAllWithWireMock", "GET", "/v3/messages/all", map[string]interface{}{"sent_after": "2023-04-10T00:00:00", "sent_before": "2023-04-13T23:59:59", "type": "outbound", "from": "15072429497", "to": "16419252149", "tag": "campaignX"}, 1)
+	VerifyRequestCount(t, "TestSmsAndMmsMessagesListAllWithWireMock", "GET", "/v3/messages/all", map[string]interface{}{"sent_after": "2023-04-10T00:00:00", "sent_before": "2023-04-13T23:59:59", "type": "inbound", "from": "15072429497", "to": "16419252149", "tag": "campaignX"}, 1)
 }

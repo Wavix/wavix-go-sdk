@@ -75,7 +75,7 @@ func TestSettersListMessagesRequest(t *testing.T) {
 
 	t.Run("SetType", func(t *testing.T) {
 		obj := &ListMessagesRequest{}
-		var fernTestValueType string
+		var fernTestValueType ListMessagesRequestType
 		obj.SetType(fernTestValueType)
 		assert.Equal(t, fernTestValueType, obj.Type)
 		assert.NotNil(t, obj.explicitFields)
@@ -206,7 +206,7 @@ func TestSettersMarkExplicitListMessagesRequest(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListMessagesRequest{}
-		var fernTestValueType string
+		var fernTestValueType ListMessagesRequestType
 
 		// Act
 		obj.SetType(fernTestValueType)
@@ -471,7 +471,7 @@ func TestSettersListAllMessagesRequest(t *testing.T) {
 
 	t.Run("SetType", func(t *testing.T) {
 		obj := &ListAllMessagesRequest{}
-		var fernTestValueType string
+		var fernTestValueType ListAllMessagesRequestType
 		obj.SetType(fernTestValueType)
 		assert.Equal(t, fernTestValueType, obj.Type)
 		assert.NotNil(t, obj.explicitFields)
@@ -586,7 +586,7 @@ func TestSettersMarkExplicitListAllMessagesRequest(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListAllMessagesRequest{}
-		var fernTestValueType string
+		var fernTestValueType ListAllMessagesRequestType
 
 		// Act
 		obj.SetType(fernTestValueType)
@@ -1039,6 +1039,35 @@ func TestEnumListAllMessagesRequestMessageType(t *testing.T) {
 	})
 }
 
+func TestEnumListAllMessagesRequestType(t *testing.T) {
+	t.Run("NewFromString_inbound", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListAllMessagesRequestTypeFromString("inbound")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListAllMessagesRequestType("inbound"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_outbound", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListAllMessagesRequestTypeFromString("outbound")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListAllMessagesRequestType("outbound"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewListAllMessagesRequestTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewListAllMessagesRequestTypeFromString("inbound")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumListMessagesRequestMessageType(t *testing.T) {
 	t.Run("NewFromString_sms", func(t *testing.T) {
 		t.Parallel()
@@ -1061,6 +1090,35 @@ func TestEnumListMessagesRequestMessageType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewListMessagesRequestMessageTypeFromString("sms")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumListMessagesRequestType(t *testing.T) {
+	t.Run("NewFromString_inbound", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListMessagesRequestTypeFromString("inbound")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListMessagesRequestType("inbound"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_outbound", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListMessagesRequestTypeFromString("outbound")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListMessagesRequestType("outbound"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewListMessagesRequestTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewListMessagesRequestTypeFromString("inbound")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

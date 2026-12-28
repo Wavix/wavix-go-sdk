@@ -110,8 +110,8 @@ type ListCallRecordingRequest struct {
 	To *string `json:"-" url:"to,omitempty"`
 	// Filters recordings by the unique call ID.
 	CallUUID *string `json:"-" url:"call_uuid,omitempty"`
-	// Filters recordings of outbound calls placed through the listed SIP trunk logins.
-	SipTrunks []*string `json:"-" url:"sip_trunks,omitempty"`
+	// Filters recordings of outbound calls placed through the listed SIP trunk logins, one `sip_trunks[]` per login.
+	SipTrunks []*string `json:"-" url:"sip_trunks[],omitempty"`
 	// Page number to retrieve. Default `1`.
 	Page *int `json:"-" url:"page,omitempty"`
 	// Number of records to return per page. Default `25`.

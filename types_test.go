@@ -3020,6 +3020,293 @@ func TestSettersMarkExplicitCampaignStatusUpdatedWebhook(t *testing.T) {
 
 }
 
+func TestSettersCdrSearchErrorResponse(t *testing.T) {
+	t.Run("SetSuccess", func(t *testing.T) {
+		obj := &CdrSearchErrorResponse{}
+		var fernTestValueSuccess bool
+		obj.SetSuccess(fernTestValueSuccess)
+		assert.Equal(t, fernTestValueSuccess, obj.Success)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetError", func(t *testing.T) {
+		obj := &CdrSearchErrorResponse{}
+		var fernTestValueError *bool
+		obj.SetError(fernTestValueError)
+		assert.Equal(t, fernTestValueError, obj.Error)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMessage", func(t *testing.T) {
+		obj := &CdrSearchErrorResponse{}
+		var fernTestValueMessage *string
+		obj.SetMessage(fernTestValueMessage)
+		assert.Equal(t, fernTestValueMessage, obj.Message)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetType", func(t *testing.T) {
+		obj := &CdrSearchErrorResponse{}
+		var fernTestValueType *string
+		obj.SetType(fernTestValueType)
+		assert.Equal(t, fernTestValueType, obj.Type)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersCdrSearchErrorResponse(t *testing.T) {
+	t.Run("GetSuccess", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CdrSearchErrorResponse{}
+		var expected bool
+		obj.Success = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSuccess(), "getter should return the property value")
+	})
+
+	t.Run("GetSuccess_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CdrSearchErrorResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSuccess() // Should return zero value
+	})
+
+	t.Run("GetError", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CdrSearchErrorResponse{}
+		var expected *bool
+		obj.Error = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetError(), "getter should return the property value")
+	})
+
+	t.Run("GetError_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CdrSearchErrorResponse{}
+		obj.Error = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetError(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetError_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CdrSearchErrorResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetError() // Should return zero value
+	})
+
+	t.Run("GetMessage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CdrSearchErrorResponse{}
+		var expected *string
+		obj.Message = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMessage(), "getter should return the property value")
+	})
+
+	t.Run("GetMessage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CdrSearchErrorResponse{}
+		obj.Message = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMessage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMessage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CdrSearchErrorResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMessage() // Should return zero value
+	})
+
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CdrSearchErrorResponse{}
+		var expected *string
+		obj.Type = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
+	})
+
+	t.Run("GetType_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CdrSearchErrorResponse{}
+		obj.Type = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetType(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CdrSearchErrorResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitCdrSearchErrorResponse(t *testing.T) {
+	t.Run("SetSuccess_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CdrSearchErrorResponse{}
+		var fernTestValueSuccess bool
+
+		// Act
+		obj.SetSuccess(fernTestValueSuccess)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetError_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CdrSearchErrorResponse{}
+		var fernTestValueError *bool
+
+		// Act
+		obj.SetError(fernTestValueError)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMessage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CdrSearchErrorResponse{}
+		var fernTestValueMessage *string
+
+		// Act
+		obj.SetMessage(fernTestValueMessage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CdrSearchErrorResponse{}
+		var fernTestValueType *string
+
+		// Act
+		obj.SetType(fernTestValueType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersCdrTranscriptionCompletedWebhook(t *testing.T) {
 	t.Run("SetUUID", func(t *testing.T) {
 		obj := &CdrTranscriptionCompletedWebhook{}
@@ -32431,6 +32718,280 @@ func TestSettersMarkExplicitVoiceCampaignCreateRequest(t *testing.T) {
 
 }
 
+func TestSettersVoiceCampaignErrorResponse(t *testing.T) {
+	t.Run("SetSuccess", func(t *testing.T) {
+		obj := &VoiceCampaignErrorResponse{}
+		var fernTestValueSuccess bool
+		obj.SetSuccess(fernTestValueSuccess)
+		assert.Equal(t, fernTestValueSuccess, obj.Success)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetError", func(t *testing.T) {
+		obj := &VoiceCampaignErrorResponse{}
+		var fernTestValueError *bool
+		obj.SetError(fernTestValueError)
+		assert.Equal(t, fernTestValueError, obj.Error)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMessage", func(t *testing.T) {
+		obj := &VoiceCampaignErrorResponse{}
+		var fernTestValueMessage *VoiceCampaignErrorResponseMessage
+		obj.SetMessage(fernTestValueMessage)
+		assert.Equal(t, fernTestValueMessage, obj.Message)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersVoiceCampaignErrorResponse(t *testing.T) {
+	t.Run("GetSuccess", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VoiceCampaignErrorResponse{}
+		var expected bool
+		obj.Success = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSuccess(), "getter should return the property value")
+	})
+
+	t.Run("GetSuccess_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *VoiceCampaignErrorResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSuccess() // Should return zero value
+	})
+
+	t.Run("GetError", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VoiceCampaignErrorResponse{}
+		var expected *bool
+		obj.Error = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetError(), "getter should return the property value")
+	})
+
+	t.Run("GetError_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VoiceCampaignErrorResponse{}
+		obj.Error = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetError(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetError_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *VoiceCampaignErrorResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetError() // Should return zero value
+	})
+
+	t.Run("GetMessage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VoiceCampaignErrorResponse{}
+		var expected *VoiceCampaignErrorResponseMessage
+		obj.Message = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMessage(), "getter should return the property value")
+	})
+
+	t.Run("GetMessage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VoiceCampaignErrorResponse{}
+		obj.Message = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMessage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMessage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *VoiceCampaignErrorResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMessage() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitVoiceCampaignErrorResponse(t *testing.T) {
+	t.Run("SetSuccess_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VoiceCampaignErrorResponse{}
+		var fernTestValueSuccess bool
+
+		// Act
+		obj.SetSuccess(fernTestValueSuccess)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetError_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VoiceCampaignErrorResponse{}
+		var fernTestValueError *bool
+
+		// Act
+		obj.SetError(fernTestValueError)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMessage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VoiceCampaignErrorResponse{}
+		var fernTestValueMessage *VoiceCampaignErrorResponseMessage
+
+		// Act
+		obj.SetMessage(fernTestValueMessage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersVoiceCampaignErrorResponseMessage(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VoiceCampaignErrorResponseMessage{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *VoiceCampaignErrorResponseMessage
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetStringList", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VoiceCampaignErrorResponseMessage{}
+		var expected []string
+		obj.StringList = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStringList(), "getter should return the property value")
+	})
+
+	t.Run("GetStringList_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VoiceCampaignErrorResponseMessage{}
+		obj.StringList = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetStringList(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetStringList_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *VoiceCampaignErrorResponseMessage
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStringList() // Should return zero value
+	})
+
+}
+
 func TestSettersWebRtcToken(t *testing.T) {
 	t.Run("SetUUID", func(t *testing.T) {
 		obj := &WebRtcToken{}
@@ -46575,87 +47136,12 @@ func TestSettersMarkExplicitWhatsAppSendTemplate(t *testing.T) {
 
 }
 
-func TestSettersWhatsAppSendTemplateButton(t *testing.T) {
-	t.Run("SetType", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateButton{}
-		var fernTestValueType WhatsAppSendTemplateButtonType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetParameter", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateButton{}
-		var fernTestValueParameter *string
-		obj.SetParameter(fernTestValueParameter)
-		assert.Equal(t, fernTestValueParameter, obj.Parameter)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetFlowToken", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateButton{}
-		var fernTestValueFlowToken *string
-		obj.SetFlowToken(fernTestValueFlowToken)
-		assert.Equal(t, fernTestValueFlowToken, obj.FlowToken)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetData", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateButton{}
-		var fernTestValueData map[string]any
-		obj.SetData(fernTestValueData)
-		assert.Equal(t, fernTestValueData, obj.Data)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetThumbnailProductRetailerID", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateButton{}
-		var fernTestValueThumbnailProductRetailerID *string
-		obj.SetThumbnailProductRetailerID(fernTestValueThumbnailProductRetailerID)
-		assert.Equal(t, fernTestValueThumbnailProductRetailerID, obj.ThumbnailProductRetailerID)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetSections", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateButton{}
-		var fernTestValueSections []map[string]any
-		obj.SetSections(fernTestValueSections)
-		assert.Equal(t, fernTestValueSections, obj.Sections)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetAction", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateButton{}
-		var fernTestValueAction map[string]any
-		obj.SetAction(fernTestValueAction)
-		assert.Equal(t, fernTestValueAction, obj.Action)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetCallValidityPeriod", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateButton{}
-		var fernTestValueCallValidityPeriod *int
-		obj.SetCallValidityPeriod(fernTestValueCallValidityPeriod)
-		assert.Equal(t, fernTestValueCallValidityPeriod, obj.CallValidityPeriod)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetCallContextPayload", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateButton{}
-		var fernTestValueCallContextPayload *string
-		obj.SetCallContextPayload(fernTestValueCallContextPayload)
-		assert.Equal(t, fernTestValueCallContextPayload, obj.CallContextPayload)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
 func TestGettersWhatsAppSendTemplateButton(t *testing.T) {
 	t.Run("GetType", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &WhatsAppSendTemplateButton{}
-		var expected WhatsAppSendTemplateButtonType
+		var expected string
 		obj.Type = expected
 
 		// Act & Assert
@@ -46674,28 +47160,28 @@ func TestGettersWhatsAppSendTemplateButton(t *testing.T) {
 		_ = obj.GetType() // Should return zero value
 	})
 
-	t.Run("GetParameter", func(t *testing.T) {
+	t.Run("GetQuickReply", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &WhatsAppSendTemplateButton{}
-		var expected *string
-		obj.Parameter = expected
+		var expected *WhatsAppSendTemplateButtonQuickReply
+		obj.QuickReply = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetParameter(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetQuickReply(), "getter should return the property value")
 	})
 
-	t.Run("GetParameter_NilValue", func(t *testing.T) {
+	t.Run("GetQuickReply_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &WhatsAppSendTemplateButton{}
-		obj.Parameter = nil
+		obj.QuickReply = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetParameter(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetQuickReply(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetParameter_NilReceiver", func(t *testing.T) {
+	t.Run("GetQuickReply_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *WhatsAppSendTemplateButton
 		// Should not panic - getters should handle nil receiver gracefully
@@ -46704,31 +47190,31 @@ func TestGettersWhatsAppSendTemplateButton(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetParameter() // Should return zero value
+		_ = obj.GetQuickReply() // Should return zero value
 	})
 
-	t.Run("GetFlowToken", func(t *testing.T) {
+	t.Run("GetURL", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &WhatsAppSendTemplateButton{}
-		var expected *string
-		obj.FlowToken = expected
+		var expected *WhatsAppSendTemplateButtonURL
+		obj.URL = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetFlowToken(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetURL(), "getter should return the property value")
 	})
 
-	t.Run("GetFlowToken_NilValue", func(t *testing.T) {
+	t.Run("GetURL_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &WhatsAppSendTemplateButton{}
-		obj.FlowToken = nil
+		obj.URL = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetFlowToken(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetURL(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetFlowToken_NilReceiver", func(t *testing.T) {
+	t.Run("GetURL_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *WhatsAppSendTemplateButton
 		// Should not panic - getters should handle nil receiver gracefully
@@ -46737,31 +47223,31 @@ func TestGettersWhatsAppSendTemplateButton(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetFlowToken() // Should return zero value
+		_ = obj.GetURL() // Should return zero value
 	})
 
-	t.Run("GetData", func(t *testing.T) {
+	t.Run("GetCopyCode", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &WhatsAppSendTemplateButton{}
-		var expected map[string]any
-		obj.Data = expected
+		var expected *WhatsAppSendTemplateButtonCopyCode
+		obj.CopyCode = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetData(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetCopyCode(), "getter should return the property value")
 	})
 
-	t.Run("GetData_NilValue", func(t *testing.T) {
+	t.Run("GetCopyCode_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &WhatsAppSendTemplateButton{}
-		obj.Data = nil
+		obj.CopyCode = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetData(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetCopyCode(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetData_NilReceiver", func(t *testing.T) {
+	t.Run("GetCopyCode_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *WhatsAppSendTemplateButton
 		// Should not panic - getters should handle nil receiver gracefully
@@ -46770,13 +47256,192 @@ func TestGettersWhatsAppSendTemplateButton(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetData() // Should return zero value
+		_ = obj.GetCopyCode() // Should return zero value
 	})
 
+	t.Run("GetFlow", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButton{}
+		var expected *WhatsAppSendTemplateButtonFlow
+		obj.Flow = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFlow(), "getter should return the property value")
+	})
+
+	t.Run("GetFlow_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButton{}
+		obj.Flow = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFlow(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFlow_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButton
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFlow() // Should return zero value
+	})
+
+	t.Run("GetCatalog", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButton{}
+		var expected *WhatsAppSendTemplateButtonCatalog
+		obj.Catalog = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCatalog(), "getter should return the property value")
+	})
+
+	t.Run("GetCatalog_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButton{}
+		obj.Catalog = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCatalog(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCatalog_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButton
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCatalog() // Should return zero value
+	})
+
+	t.Run("GetMultiProduct", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButton{}
+		var expected *WhatsAppSendTemplateButtonMultiProduct
+		obj.MultiProduct = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMultiProduct(), "getter should return the property value")
+	})
+
+	t.Run("GetMultiProduct_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButton{}
+		obj.MultiProduct = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMultiProduct(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMultiProduct_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButton
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMultiProduct() // Should return zero value
+	})
+
+	t.Run("GetOrderDetails", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButton{}
+		var expected *WhatsAppSendTemplateButtonOrderDetails
+		obj.OrderDetails = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOrderDetails(), "getter should return the property value")
+	})
+
+	t.Run("GetOrderDetails_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButton{}
+		obj.OrderDetails = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOrderDetails(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOrderDetails_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButton
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOrderDetails() // Should return zero value
+	})
+
+	t.Run("GetVoiceCall", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButton{}
+		var expected *WhatsAppSendTemplateButtonVoiceCall
+		obj.VoiceCall = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVoiceCall(), "getter should return the property value")
+	})
+
+	t.Run("GetVoiceCall_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButton{}
+		obj.VoiceCall = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVoiceCall(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVoiceCall_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButton
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVoiceCall() // Should return zero value
+	})
+
+}
+
+func TestSettersWhatsAppSendTemplateButtonCatalog(t *testing.T) {
+	t.Run("SetThumbnailProductRetailerID", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateButtonCatalog{}
+		var fernTestValueThumbnailProductRetailerID *string
+		obj.SetThumbnailProductRetailerID(fernTestValueThumbnailProductRetailerID)
+		assert.Equal(t, fernTestValueThumbnailProductRetailerID, obj.ThumbnailProductRetailerID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateButtonCatalog(t *testing.T) {
 	t.Run("GetThumbnailProductRetailerID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
+		obj := &WhatsAppSendTemplateButtonCatalog{}
 		var expected *string
 		obj.ThumbnailProductRetailerID = expected
 
@@ -46787,7 +47452,7 @@ func TestGettersWhatsAppSendTemplateButton(t *testing.T) {
 	t.Run("GetThumbnailProductRetailerID_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
+		obj := &WhatsAppSendTemplateButtonCatalog{}
 		obj.ThumbnailProductRetailerID = nil
 
 		// Act & Assert
@@ -46796,7 +47461,7 @@ func TestGettersWhatsAppSendTemplateButton(t *testing.T) {
 
 	t.Run("GetThumbnailProductRetailerID_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *WhatsAppSendTemplateButton
+		var obj *WhatsAppSendTemplateButtonCatalog
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -46806,149 +47471,17 @@ func TestGettersWhatsAppSendTemplateButton(t *testing.T) {
 		_ = obj.GetThumbnailProductRetailerID() // Should return zero value
 	})
 
-	t.Run("GetSections", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
-		var expected []map[string]any
-		obj.Sections = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSections(), "getter should return the property value")
-	})
-
-	t.Run("GetSections_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
-		obj.Sections = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSections(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSections_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *WhatsAppSendTemplateButton
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSections() // Should return zero value
-	})
-
-	t.Run("GetAction", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
-		var expected map[string]any
-		obj.Action = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetAction(), "getter should return the property value")
-	})
-
-	t.Run("GetAction_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
-		obj.Action = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetAction(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetAction_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *WhatsAppSendTemplateButton
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetAction() // Should return zero value
-	})
-
-	t.Run("GetCallValidityPeriod", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
-		var expected *int
-		obj.CallValidityPeriod = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCallValidityPeriod(), "getter should return the property value")
-	})
-
-	t.Run("GetCallValidityPeriod_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
-		obj.CallValidityPeriod = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetCallValidityPeriod(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetCallValidityPeriod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *WhatsAppSendTemplateButton
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCallValidityPeriod() // Should return zero value
-	})
-
-	t.Run("GetCallContextPayload", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
-		var expected *string
-		obj.CallContextPayload = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCallContextPayload(), "getter should return the property value")
-	})
-
-	t.Run("GetCallContextPayload_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
-		obj.CallContextPayload = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetCallContextPayload(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetCallContextPayload_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *WhatsAppSendTemplateButton
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCallContextPayload() // Should return zero value
-	})
-
 }
 
-func TestSettersMarkExplicitWhatsAppSendTemplateButton(t *testing.T) {
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
+func TestSettersMarkExplicitWhatsAppSendTemplateButtonCatalog(t *testing.T) {
+	t.Run("SetThumbnailProductRetailerID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
-		var fernTestValueType WhatsAppSendTemplateButtonType
+		obj := &WhatsAppSendTemplateButtonCatalog{}
+		var fernTestValueThumbnailProductRetailerID *string
 
 		// Act
-		obj.SetType(fernTestValueType)
+		obj.SetThumbnailProductRetailerID(fernTestValueThumbnailProductRetailerID)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -46972,11 +47505,51 @@ func TestSettersMarkExplicitWhatsAppSendTemplateButton(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+}
+
+func TestSettersWhatsAppSendTemplateButtonCopyCode(t *testing.T) {
+	t.Run("SetParameter", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateButtonCopyCode{}
+		var fernTestValueParameter string
+		obj.SetParameter(fernTestValueParameter)
+		assert.Equal(t, fernTestValueParameter, obj.Parameter)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateButtonCopyCode(t *testing.T) {
+	t.Run("GetParameter", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonCopyCode{}
+		var expected string
+		obj.Parameter = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetParameter(), "getter should return the property value")
+	})
+
+	t.Run("GetParameter_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonCopyCode
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetParameter() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateButtonCopyCode(t *testing.T) {
 	t.Run("SetParameter_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
-		var fernTestValueParameter *string
+		obj := &WhatsAppSendTemplateButtonCopyCode{}
+		var fernTestValueParameter string
 
 		// Act
 		obj.SetParameter(fernTestValueParameter)
@@ -47003,10 +47576,101 @@ func TestSettersMarkExplicitWhatsAppSendTemplateButton(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+}
+
+func TestSettersWhatsAppSendTemplateButtonFlow(t *testing.T) {
+	t.Run("SetFlowToken", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateButtonFlow{}
+		var fernTestValueFlowToken *string
+		obj.SetFlowToken(fernTestValueFlowToken)
+		assert.Equal(t, fernTestValueFlowToken, obj.FlowToken)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetData", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateButtonFlow{}
+		var fernTestValueData map[string]any
+		obj.SetData(fernTestValueData)
+		assert.Equal(t, fernTestValueData, obj.Data)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateButtonFlow(t *testing.T) {
+	t.Run("GetFlowToken", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonFlow{}
+		var expected *string
+		obj.FlowToken = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFlowToken(), "getter should return the property value")
+	})
+
+	t.Run("GetFlowToken_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonFlow{}
+		obj.FlowToken = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFlowToken(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFlowToken_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonFlow
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFlowToken() // Should return zero value
+	})
+
+	t.Run("GetData", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonFlow{}
+		var expected map[string]any
+		obj.Data = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetData(), "getter should return the property value")
+	})
+
+	t.Run("GetData_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonFlow{}
+		obj.Data = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetData(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetData_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonFlow
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetData() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateButtonFlow(t *testing.T) {
 	t.Run("SetFlowToken_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
+		obj := &WhatsAppSendTemplateButtonFlow{}
 		var fernTestValueFlowToken *string
 
 		// Act
@@ -47037,7 +47701,7 @@ func TestSettersMarkExplicitWhatsAppSendTemplateButton(t *testing.T) {
 	t.Run("SetData_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
+		obj := &WhatsAppSendTemplateButtonFlow{}
 		var fernTestValueData map[string]any
 
 		// Act
@@ -47065,10 +47729,101 @@ func TestSettersMarkExplicitWhatsAppSendTemplateButton(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+}
+
+func TestSettersWhatsAppSendTemplateButtonMultiProduct(t *testing.T) {
+	t.Run("SetThumbnailProductRetailerID", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateButtonMultiProduct{}
+		var fernTestValueThumbnailProductRetailerID *string
+		obj.SetThumbnailProductRetailerID(fernTestValueThumbnailProductRetailerID)
+		assert.Equal(t, fernTestValueThumbnailProductRetailerID, obj.ThumbnailProductRetailerID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSections", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateButtonMultiProduct{}
+		var fernTestValueSections []map[string]any
+		obj.SetSections(fernTestValueSections)
+		assert.Equal(t, fernTestValueSections, obj.Sections)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateButtonMultiProduct(t *testing.T) {
+	t.Run("GetThumbnailProductRetailerID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonMultiProduct{}
+		var expected *string
+		obj.ThumbnailProductRetailerID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetThumbnailProductRetailerID(), "getter should return the property value")
+	})
+
+	t.Run("GetThumbnailProductRetailerID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonMultiProduct{}
+		obj.ThumbnailProductRetailerID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetThumbnailProductRetailerID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetThumbnailProductRetailerID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonMultiProduct
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetThumbnailProductRetailerID() // Should return zero value
+	})
+
+	t.Run("GetSections", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonMultiProduct{}
+		var expected []map[string]any
+		obj.Sections = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSections(), "getter should return the property value")
+	})
+
+	t.Run("GetSections_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonMultiProduct{}
+		obj.Sections = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSections(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSections_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonMultiProduct
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSections() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateButtonMultiProduct(t *testing.T) {
 	t.Run("SetThumbnailProductRetailerID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
+		obj := &WhatsAppSendTemplateButtonMultiProduct{}
 		var fernTestValueThumbnailProductRetailerID *string
 
 		// Act
@@ -47099,7 +47854,7 @@ func TestSettersMarkExplicitWhatsAppSendTemplateButton(t *testing.T) {
 	t.Run("SetSections_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
+		obj := &WhatsAppSendTemplateButtonMultiProduct{}
 		var fernTestValueSections []map[string]any
 
 		// Act
@@ -47127,10 +47882,60 @@ func TestSettersMarkExplicitWhatsAppSendTemplateButton(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+}
+
+func TestSettersWhatsAppSendTemplateButtonOrderDetails(t *testing.T) {
+	t.Run("SetAction", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateButtonOrderDetails{}
+		var fernTestValueAction map[string]any
+		obj.SetAction(fernTestValueAction)
+		assert.Equal(t, fernTestValueAction, obj.Action)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateButtonOrderDetails(t *testing.T) {
+	t.Run("GetAction", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonOrderDetails{}
+		var expected map[string]any
+		obj.Action = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAction(), "getter should return the property value")
+	})
+
+	t.Run("GetAction_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonOrderDetails{}
+		obj.Action = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAction(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAction_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonOrderDetails
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAction() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateButtonOrderDetails(t *testing.T) {
 	t.Run("SetAction_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
+		obj := &WhatsAppSendTemplateButtonOrderDetails{}
 		var fernTestValueAction map[string]any
 
 		// Act
@@ -47158,10 +47963,243 @@ func TestSettersMarkExplicitWhatsAppSendTemplateButton(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+}
+
+func TestSettersWhatsAppSendTemplateButtonQuickReply(t *testing.T) {
+	t.Run("SetParameter", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateButtonQuickReply{}
+		var fernTestValueParameter string
+		obj.SetParameter(fernTestValueParameter)
+		assert.Equal(t, fernTestValueParameter, obj.Parameter)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateButtonQuickReply(t *testing.T) {
+	t.Run("GetParameter", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonQuickReply{}
+		var expected string
+		obj.Parameter = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetParameter(), "getter should return the property value")
+	})
+
+	t.Run("GetParameter_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonQuickReply
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetParameter() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateButtonQuickReply(t *testing.T) {
+	t.Run("SetParameter_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonQuickReply{}
+		var fernTestValueParameter string
+
+		// Act
+		obj.SetParameter(fernTestValueParameter)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersWhatsAppSendTemplateButtonURL(t *testing.T) {
+	t.Run("SetParameter", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateButtonURL{}
+		var fernTestValueParameter string
+		obj.SetParameter(fernTestValueParameter)
+		assert.Equal(t, fernTestValueParameter, obj.Parameter)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateButtonURL(t *testing.T) {
+	t.Run("GetParameter", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonURL{}
+		var expected string
+		obj.Parameter = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetParameter(), "getter should return the property value")
+	})
+
+	t.Run("GetParameter_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonURL
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetParameter() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateButtonURL(t *testing.T) {
+	t.Run("SetParameter_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonURL{}
+		var fernTestValueParameter string
+
+		// Act
+		obj.SetParameter(fernTestValueParameter)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersWhatsAppSendTemplateButtonVoiceCall(t *testing.T) {
+	t.Run("SetCallValidityPeriod", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateButtonVoiceCall{}
+		var fernTestValueCallValidityPeriod *int
+		obj.SetCallValidityPeriod(fernTestValueCallValidityPeriod)
+		assert.Equal(t, fernTestValueCallValidityPeriod, obj.CallValidityPeriod)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCallContextPayload", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateButtonVoiceCall{}
+		var fernTestValueCallContextPayload *string
+		obj.SetCallContextPayload(fernTestValueCallContextPayload)
+		assert.Equal(t, fernTestValueCallContextPayload, obj.CallContextPayload)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateButtonVoiceCall(t *testing.T) {
+	t.Run("GetCallValidityPeriod", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonVoiceCall{}
+		var expected *int
+		obj.CallValidityPeriod = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCallValidityPeriod(), "getter should return the property value")
+	})
+
+	t.Run("GetCallValidityPeriod_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonVoiceCall{}
+		obj.CallValidityPeriod = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCallValidityPeriod(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCallValidityPeriod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonVoiceCall
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCallValidityPeriod() // Should return zero value
+	})
+
+	t.Run("GetCallContextPayload", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonVoiceCall{}
+		var expected *string
+		obj.CallContextPayload = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCallContextPayload(), "getter should return the property value")
+	})
+
+	t.Run("GetCallContextPayload_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonVoiceCall{}
+		obj.CallContextPayload = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCallContextPayload(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCallContextPayload_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonVoiceCall
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCallContextPayload() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateButtonVoiceCall(t *testing.T) {
 	t.Run("SetCallValidityPeriod_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
+		obj := &WhatsAppSendTemplateButtonVoiceCall{}
 		var fernTestValueCallValidityPeriod *int
 
 		// Act
@@ -47192,7 +48230,7 @@ func TestSettersMarkExplicitWhatsAppSendTemplateButton(t *testing.T) {
 	t.Run("SetCallContextPayload_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
+		obj := &WhatsAppSendTemplateButtonVoiceCall{}
 		var fernTestValueCallContextPayload *string
 
 		// Act
@@ -47651,79 +48689,12 @@ func TestSettersMarkExplicitWhatsAppSendTemplateCarouselCardsItemButtonsItem(t *
 
 }
 
-func TestSettersWhatsAppSendTemplateHeader(t *testing.T) {
-	t.Run("SetType", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValueType WhatsAppSendTemplateHeaderType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetPlaceholder", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValuePlaceholder *string
-		obj.SetPlaceholder(fernTestValuePlaceholder)
-		assert.Equal(t, fernTestValuePlaceholder, obj.Placeholder)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetMediaURL", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValueMediaURL *string
-		obj.SetMediaURL(fernTestValueMediaURL)
-		assert.Equal(t, fernTestValueMediaURL, obj.MediaURL)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetFilename", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValueFilename *string
-		obj.SetFilename(fernTestValueFilename)
-		assert.Equal(t, fernTestValueFilename, obj.Filename)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetLatitude", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValueLatitude *float64
-		obj.SetLatitude(fernTestValueLatitude)
-		assert.Equal(t, fernTestValueLatitude, obj.Latitude)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetLongitude", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValueLongitude *float64
-		obj.SetLongitude(fernTestValueLongitude)
-		assert.Equal(t, fernTestValueLongitude, obj.Longitude)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetParameterName", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValueParameterName *string
-		obj.SetParameterName(fernTestValueParameterName)
-		assert.Equal(t, fernTestValueParameterName, obj.ParameterName)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetText", func(t *testing.T) {
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValueText *string
-		obj.SetText(fernTestValueText)
-		assert.Equal(t, fernTestValueText, obj.Text)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
 func TestGettersWhatsAppSendTemplateHeader(t *testing.T) {
 	t.Run("GetType", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &WhatsAppSendTemplateHeader{}
-		var expected WhatsAppSendTemplateHeaderType
+		var expected string
 		obj.Type = expected
 
 		// Act & Assert
@@ -47742,209 +48713,11 @@ func TestGettersWhatsAppSendTemplateHeader(t *testing.T) {
 		_ = obj.GetType() // Should return zero value
 	})
 
-	t.Run("GetPlaceholder", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		var expected *string
-		obj.Placeholder = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetPlaceholder(), "getter should return the property value")
-	})
-
-	t.Run("GetPlaceholder_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		obj.Placeholder = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetPlaceholder(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetPlaceholder_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *WhatsAppSendTemplateHeader
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetPlaceholder() // Should return zero value
-	})
-
-	t.Run("GetMediaURL", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		var expected *string
-		obj.MediaURL = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetMediaURL(), "getter should return the property value")
-	})
-
-	t.Run("GetMediaURL_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		obj.MediaURL = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetMediaURL(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetMediaURL_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *WhatsAppSendTemplateHeader
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetMediaURL() // Should return zero value
-	})
-
-	t.Run("GetFilename", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		var expected *string
-		obj.Filename = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetFilename(), "getter should return the property value")
-	})
-
-	t.Run("GetFilename_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		obj.Filename = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetFilename(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetFilename_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *WhatsAppSendTemplateHeader
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetFilename() // Should return zero value
-	})
-
-	t.Run("GetLatitude", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		var expected *float64
-		obj.Latitude = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetLatitude(), "getter should return the property value")
-	})
-
-	t.Run("GetLatitude_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		obj.Latitude = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetLatitude(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetLatitude_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *WhatsAppSendTemplateHeader
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetLatitude() // Should return zero value
-	})
-
-	t.Run("GetLongitude", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		var expected *float64
-		obj.Longitude = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetLongitude(), "getter should return the property value")
-	})
-
-	t.Run("GetLongitude_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		obj.Longitude = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetLongitude(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetLongitude_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *WhatsAppSendTemplateHeader
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetLongitude() // Should return zero value
-	})
-
-	t.Run("GetParameterName", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		var expected *string
-		obj.ParameterName = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetParameterName(), "getter should return the property value")
-	})
-
-	t.Run("GetParameterName_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		obj.ParameterName = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetParameterName(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetParameterName_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *WhatsAppSendTemplateHeader
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetParameterName() // Should return zero value
-	})
-
 	t.Run("GetText", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &WhatsAppSendTemplateHeader{}
-		var expected *string
+		var expected *WhatsAppSendTemplateHeaderText
 		obj.Text = expected
 
 		// Act & Assert
@@ -47973,76 +48746,247 @@ func TestGettersWhatsAppSendTemplateHeader(t *testing.T) {
 		_ = obj.GetText() // Should return zero value
 	})
 
+	t.Run("GetTextNamedParameters", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeader{}
+		var expected *WhatsAppSendTemplateHeaderTextNamedParameters
+		obj.TextNamedParameters = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTextNamedParameters(), "getter should return the property value")
+	})
+
+	t.Run("GetTextNamedParameters_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeader{}
+		obj.TextNamedParameters = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTextNamedParameters(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTextNamedParameters_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeader
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTextNamedParameters() // Should return zero value
+	})
+
+	t.Run("GetImage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeader{}
+		var expected *WhatsAppSendTemplateHeaderImage
+		obj.Image = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetImage(), "getter should return the property value")
+	})
+
+	t.Run("GetImage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeader{}
+		obj.Image = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetImage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetImage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeader
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetImage() // Should return zero value
+	})
+
+	t.Run("GetVideo", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeader{}
+		var expected *WhatsAppSendTemplateHeaderVideo
+		obj.Video = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVideo(), "getter should return the property value")
+	})
+
+	t.Run("GetVideo_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeader{}
+		obj.Video = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVideo(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVideo_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeader
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVideo() // Should return zero value
+	})
+
+	t.Run("GetDocument", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeader{}
+		var expected *WhatsAppSendTemplateHeaderDocument
+		obj.Document = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDocument(), "getter should return the property value")
+	})
+
+	t.Run("GetDocument_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeader{}
+		obj.Document = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDocument(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDocument_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeader
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDocument() // Should return zero value
+	})
+
+	t.Run("GetLocation", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeader{}
+		var expected *WhatsAppSendTemplateHeaderLocation
+		obj.Location = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLocation(), "getter should return the property value")
+	})
+
+	t.Run("GetLocation_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeader{}
+		obj.Location = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLocation(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLocation_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeader
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLocation() // Should return zero value
+	})
+
 }
 
-func TestSettersMarkExplicitWhatsAppSendTemplateHeader(t *testing.T) {
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValueType WhatsAppSendTemplateHeaderType
-
-		// Act
-		obj.SetType(fernTestValueType)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
+func TestSettersWhatsAppSendTemplateHeaderDocument(t *testing.T) {
+	t.Run("SetMediaURL", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateHeaderDocument{}
+		var fernTestValueMediaURL string
+		obj.SetMediaURL(fernTestValueMediaURL)
+		assert.Equal(t, fernTestValueMediaURL, obj.MediaURL)
+		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetPlaceholder_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValuePlaceholder *string
-
-		// Act
-		obj.SetPlaceholder(fernTestValuePlaceholder)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
+	t.Run("SetFilename", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateHeaderDocument{}
+		var fernTestValueFilename string
+		obj.SetFilename(fernTestValueFilename)
+		assert.Equal(t, fernTestValueFilename, obj.Filename)
+		assert.NotNil(t, obj.explicitFields)
 	})
 
+}
+
+func TestGettersWhatsAppSendTemplateHeaderDocument(t *testing.T) {
+	t.Run("GetMediaURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderDocument{}
+		var expected string
+		obj.MediaURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMediaURL(), "getter should return the property value")
+	})
+
+	t.Run("GetMediaURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderDocument
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMediaURL() // Should return zero value
+	})
+
+	t.Run("GetFilename", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderDocument{}
+		var expected string
+		obj.Filename = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFilename(), "getter should return the property value")
+	})
+
+	t.Run("GetFilename_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderDocument
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFilename() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateHeaderDocument(t *testing.T) {
 	t.Run("SetMediaURL_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValueMediaURL *string
+		obj := &WhatsAppSendTemplateHeaderDocument{}
+		var fernTestValueMediaURL string
 
 		// Act
 		obj.SetMediaURL(fernTestValueMediaURL)
@@ -48072,8 +49016,8 @@ func TestSettersMarkExplicitWhatsAppSendTemplateHeader(t *testing.T) {
 	t.Run("SetFilename_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValueFilename *string
+		obj := &WhatsAppSendTemplateHeaderDocument{}
+		var fernTestValueFilename string
 
 		// Act
 		obj.SetFilename(fernTestValueFilename)
@@ -48100,11 +49044,153 @@ func TestSettersMarkExplicitWhatsAppSendTemplateHeader(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+}
+
+func TestSettersWhatsAppSendTemplateHeaderImage(t *testing.T) {
+	t.Run("SetMediaURL", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateHeaderImage{}
+		var fernTestValueMediaURL string
+		obj.SetMediaURL(fernTestValueMediaURL)
+		assert.Equal(t, fernTestValueMediaURL, obj.MediaURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateHeaderImage(t *testing.T) {
+	t.Run("GetMediaURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderImage{}
+		var expected string
+		obj.MediaURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMediaURL(), "getter should return the property value")
+	})
+
+	t.Run("GetMediaURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderImage
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMediaURL() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateHeaderImage(t *testing.T) {
+	t.Run("SetMediaURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderImage{}
+		var fernTestValueMediaURL string
+
+		// Act
+		obj.SetMediaURL(fernTestValueMediaURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersWhatsAppSendTemplateHeaderLocation(t *testing.T) {
+	t.Run("SetLatitude", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateHeaderLocation{}
+		var fernTestValueLatitude float64
+		obj.SetLatitude(fernTestValueLatitude)
+		assert.Equal(t, fernTestValueLatitude, obj.Latitude)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetLongitude", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateHeaderLocation{}
+		var fernTestValueLongitude float64
+		obj.SetLongitude(fernTestValueLongitude)
+		assert.Equal(t, fernTestValueLongitude, obj.Longitude)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateHeaderLocation(t *testing.T) {
+	t.Run("GetLatitude", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderLocation{}
+		var expected float64
+		obj.Latitude = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLatitude(), "getter should return the property value")
+	})
+
+	t.Run("GetLatitude_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderLocation
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLatitude() // Should return zero value
+	})
+
+	t.Run("GetLongitude", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderLocation{}
+		var expected float64
+		obj.Longitude = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLongitude(), "getter should return the property value")
+	})
+
+	t.Run("GetLongitude_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderLocation
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLongitude() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateHeaderLocation(t *testing.T) {
 	t.Run("SetLatitude_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValueLatitude *float64
+		obj := &WhatsAppSendTemplateHeaderLocation{}
+		var fernTestValueLatitude float64
 
 		// Act
 		obj.SetLatitude(fernTestValueLatitude)
@@ -48134,8 +49220,8 @@ func TestSettersMarkExplicitWhatsAppSendTemplateHeader(t *testing.T) {
 	t.Run("SetLongitude_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValueLongitude *float64
+		obj := &WhatsAppSendTemplateHeaderLocation{}
+		var fernTestValueLongitude float64
 
 		// Act
 		obj.SetLongitude(fernTestValueLongitude)
@@ -48162,11 +49248,153 @@ func TestSettersMarkExplicitWhatsAppSendTemplateHeader(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+}
+
+func TestSettersWhatsAppSendTemplateHeaderText(t *testing.T) {
+	t.Run("SetPlaceholder", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateHeaderText{}
+		var fernTestValuePlaceholder string
+		obj.SetPlaceholder(fernTestValuePlaceholder)
+		assert.Equal(t, fernTestValuePlaceholder, obj.Placeholder)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateHeaderText(t *testing.T) {
+	t.Run("GetPlaceholder", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderText{}
+		var expected string
+		obj.Placeholder = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPlaceholder(), "getter should return the property value")
+	})
+
+	t.Run("GetPlaceholder_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderText
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPlaceholder() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateHeaderText(t *testing.T) {
+	t.Run("SetPlaceholder_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderText{}
+		var fernTestValuePlaceholder string
+
+		// Act
+		obj.SetPlaceholder(fernTestValuePlaceholder)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersWhatsAppSendTemplateHeaderTextNamedParameters(t *testing.T) {
+	t.Run("SetParameterName", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateHeaderTextNamedParameters{}
+		var fernTestValueParameterName string
+		obj.SetParameterName(fernTestValueParameterName)
+		assert.Equal(t, fernTestValueParameterName, obj.ParameterName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetText", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateHeaderTextNamedParameters{}
+		var fernTestValueText string
+		obj.SetText(fernTestValueText)
+		assert.Equal(t, fernTestValueText, obj.Text)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateHeaderTextNamedParameters(t *testing.T) {
+	t.Run("GetParameterName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderTextNamedParameters{}
+		var expected string
+		obj.ParameterName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetParameterName(), "getter should return the property value")
+	})
+
+	t.Run("GetParameterName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderTextNamedParameters
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetParameterName() // Should return zero value
+	})
+
+	t.Run("GetText", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderTextNamedParameters{}
+		var expected string
+		obj.Text = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetText(), "getter should return the property value")
+	})
+
+	t.Run("GetText_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderTextNamedParameters
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetText() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateHeaderTextNamedParameters(t *testing.T) {
 	t.Run("SetParameterName_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValueParameterName *string
+		obj := &WhatsAppSendTemplateHeaderTextNamedParameters{}
+		var fernTestValueParameterName string
 
 		// Act
 		obj.SetParameterName(fernTestValueParameterName)
@@ -48196,11 +49424,82 @@ func TestSettersMarkExplicitWhatsAppSendTemplateHeader(t *testing.T) {
 	t.Run("SetText_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
-		var fernTestValueText *string
+		obj := &WhatsAppSendTemplateHeaderTextNamedParameters{}
+		var fernTestValueText string
 
 		// Act
 		obj.SetText(fernTestValueText)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersWhatsAppSendTemplateHeaderVideo(t *testing.T) {
+	t.Run("SetMediaURL", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateHeaderVideo{}
+		var fernTestValueMediaURL string
+		obj.SetMediaURL(fernTestValueMediaURL)
+		assert.Equal(t, fernTestValueMediaURL, obj.MediaURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateHeaderVideo(t *testing.T) {
+	t.Run("GetMediaURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderVideo{}
+		var expected string
+		obj.MediaURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMediaURL(), "getter should return the property value")
+	})
+
+	t.Run("GetMediaURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderVideo
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMediaURL() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateHeaderVideo(t *testing.T) {
+	t.Run("SetMediaURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderVideo{}
+		var fernTestValueMediaURL string
+
+		// Act
+		obj.SetMediaURL(fernTestValueMediaURL)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -59402,6 +60701,39 @@ func TestJSONMarshalingCampaignStatusUpdatedWebhook(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingCdrSearchErrorResponse(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CdrSearchErrorResponse{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled CdrSearchErrorResponse
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj CdrSearchErrorResponse
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj CdrSearchErrorResponse
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingCdrTranscriptionCompletedWebhook(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -62240,6 +63572,39 @@ func TestJSONMarshalingVoiceCampaignCreateRequest(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingVoiceCampaignErrorResponse(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VoiceCampaignErrorResponse{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled VoiceCampaignErrorResponse
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj VoiceCampaignErrorResponse
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj VoiceCampaignErrorResponse
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingWebRtcToken(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -64253,11 +65618,11 @@ func TestJSONMarshalingWhatsAppSendTemplate(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingWhatsAppSendTemplateButton(t *testing.T) {
+func TestJSONMarshalingWhatsAppSendTemplateButtonCatalog(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateButton{}
+		obj := &WhatsAppSendTemplateButtonCatalog{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -64266,21 +65631,252 @@ func TestJSONMarshalingWhatsAppSendTemplateButton(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled WhatsAppSendTemplateButton
+		var unmarshaled WhatsAppSendTemplateButtonCatalog
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj WhatsAppSendTemplateButton
+		var obj WhatsAppSendTemplateButtonCatalog
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj WhatsAppSendTemplateButton
+		var obj WhatsAppSendTemplateButtonCatalog
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingWhatsAppSendTemplateButtonCopyCode(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonCopyCode{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled WhatsAppSendTemplateButtonCopyCode
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateButtonCopyCode
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateButtonCopyCode
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingWhatsAppSendTemplateButtonFlow(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonFlow{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled WhatsAppSendTemplateButtonFlow
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateButtonFlow
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateButtonFlow
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingWhatsAppSendTemplateButtonMultiProduct(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonMultiProduct{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled WhatsAppSendTemplateButtonMultiProduct
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateButtonMultiProduct
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateButtonMultiProduct
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingWhatsAppSendTemplateButtonOrderDetails(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonOrderDetails{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled WhatsAppSendTemplateButtonOrderDetails
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateButtonOrderDetails
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateButtonOrderDetails
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingWhatsAppSendTemplateButtonQuickReply(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonQuickReply{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled WhatsAppSendTemplateButtonQuickReply
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateButtonQuickReply
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateButtonQuickReply
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingWhatsAppSendTemplateButtonURL(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonURL{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled WhatsAppSendTemplateButtonURL
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateButtonURL
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateButtonURL
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingWhatsAppSendTemplateButtonVoiceCall(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateButtonVoiceCall{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled WhatsAppSendTemplateButtonVoiceCall
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateButtonVoiceCall
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateButtonVoiceCall
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -64385,11 +65981,11 @@ func TestJSONMarshalingWhatsAppSendTemplateCarouselCardsItemButtonsItem(t *testi
 	})
 }
 
-func TestJSONMarshalingWhatsAppSendTemplateHeader(t *testing.T) {
+func TestJSONMarshalingWhatsAppSendTemplateHeaderDocument(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &WhatsAppSendTemplateHeader{}
+		obj := &WhatsAppSendTemplateHeaderDocument{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -64398,21 +65994,186 @@ func TestJSONMarshalingWhatsAppSendTemplateHeader(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled WhatsAppSendTemplateHeader
+		var unmarshaled WhatsAppSendTemplateHeaderDocument
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj WhatsAppSendTemplateHeader
+		var obj WhatsAppSendTemplateHeaderDocument
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj WhatsAppSendTemplateHeader
+		var obj WhatsAppSendTemplateHeaderDocument
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingWhatsAppSendTemplateHeaderImage(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderImage{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled WhatsAppSendTemplateHeaderImage
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateHeaderImage
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateHeaderImage
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingWhatsAppSendTemplateHeaderLocation(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderLocation{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled WhatsAppSendTemplateHeaderLocation
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateHeaderLocation
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateHeaderLocation
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingWhatsAppSendTemplateHeaderText(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderText{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled WhatsAppSendTemplateHeaderText
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateHeaderText
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateHeaderText
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingWhatsAppSendTemplateHeaderTextNamedParameters(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderTextNamedParameters{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled WhatsAppSendTemplateHeaderTextNamedParameters
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateHeaderTextNamedParameters
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateHeaderTextNamedParameters
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingWhatsAppSendTemplateHeaderVideo(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateHeaderVideo{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled WhatsAppSendTemplateHeaderVideo
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateHeaderVideo
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateHeaderVideo
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -66294,6 +68055,22 @@ func TestStringCampaignStatusUpdatedWebhook(t *testing.T) {
 	})
 }
 
+func TestStringCdrSearchErrorResponse(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &CdrSearchErrorResponse{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CdrSearchErrorResponse
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringCdrTranscriptionCompletedWebhook(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -67670,6 +69447,22 @@ func TestStringVoiceCampaignCreateRequest(t *testing.T) {
 	})
 }
 
+func TestStringVoiceCampaignErrorResponse(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &VoiceCampaignErrorResponse{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *VoiceCampaignErrorResponse
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringWebRtcToken(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -68646,17 +70439,129 @@ func TestStringWhatsAppSendTemplate(t *testing.T) {
 	})
 }
 
-func TestStringWhatsAppSendTemplateButton(t *testing.T) {
+func TestStringWhatsAppSendTemplateButtonCatalog(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &WhatsAppSendTemplateButton{}
+		obj := &WhatsAppSendTemplateButtonCatalog{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *WhatsAppSendTemplateButton
+		var obj *WhatsAppSendTemplateButtonCatalog
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringWhatsAppSendTemplateButtonCopyCode(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateButtonCopyCode{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonCopyCode
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringWhatsAppSendTemplateButtonFlow(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateButtonFlow{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonFlow
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringWhatsAppSendTemplateButtonMultiProduct(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateButtonMultiProduct{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonMultiProduct
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringWhatsAppSendTemplateButtonOrderDetails(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateButtonOrderDetails{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonOrderDetails
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringWhatsAppSendTemplateButtonQuickReply(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateButtonQuickReply{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonQuickReply
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringWhatsAppSendTemplateButtonURL(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateButtonURL{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonURL
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringWhatsAppSendTemplateButtonVoiceCall(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateButtonVoiceCall{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonVoiceCall
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -68710,17 +70615,97 @@ func TestStringWhatsAppSendTemplateCarouselCardsItemButtonsItem(t *testing.T) {
 	})
 }
 
-func TestStringWhatsAppSendTemplateHeader(t *testing.T) {
+func TestStringWhatsAppSendTemplateHeaderDocument(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &WhatsAppSendTemplateHeader{}
+		obj := &WhatsAppSendTemplateHeaderDocument{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *WhatsAppSendTemplateHeader
+		var obj *WhatsAppSendTemplateHeaderDocument
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringWhatsAppSendTemplateHeaderImage(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateHeaderImage{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderImage
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringWhatsAppSendTemplateHeaderLocation(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateHeaderLocation{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderLocation
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringWhatsAppSendTemplateHeaderText(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateHeaderText{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderText
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringWhatsAppSendTemplateHeaderTextNamedParameters(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateHeaderTextNamedParameters{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderTextNamedParameters
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringWhatsAppSendTemplateHeaderVideo(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateHeaderVideo{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderVideo
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -71229,77 +73214,6 @@ func TestEnumWhatsAppProblemErrorClass(t *testing.T) {
 	})
 }
 
-func TestEnumWhatsAppSendTemplateButtonType(t *testing.T) {
-	t.Run("NewFromString_quick_reply", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewWhatsAppSendTemplateButtonTypeFromString("quick_reply")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, WhatsAppSendTemplateButtonType("quick_reply"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_url", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewWhatsAppSendTemplateButtonTypeFromString("url")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, WhatsAppSendTemplateButtonType("url"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_copy_code", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewWhatsAppSendTemplateButtonTypeFromString("copy_code")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, WhatsAppSendTemplateButtonType("copy_code"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_flow", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewWhatsAppSendTemplateButtonTypeFromString("flow")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, WhatsAppSendTemplateButtonType("flow"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_catalog", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewWhatsAppSendTemplateButtonTypeFromString("catalog")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, WhatsAppSendTemplateButtonType("catalog"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_multi_product", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewWhatsAppSendTemplateButtonTypeFromString("multi_product")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, WhatsAppSendTemplateButtonType("multi_product"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_order_details", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewWhatsAppSendTemplateButtonTypeFromString("order_details")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, WhatsAppSendTemplateButtonType("order_details"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_voice_call", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewWhatsAppSendTemplateButtonTypeFromString("voice_call")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, WhatsAppSendTemplateButtonType("voice_call"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewWhatsAppSendTemplateButtonTypeFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewWhatsAppSendTemplateButtonTypeFromString("quick_reply")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
 func TestEnumWhatsAppSendTemplateCarouselCardsItemButtonsItemType(t *testing.T) {
 	t.Run("NewFromString_url", func(t *testing.T) {
 		t.Parallel()
@@ -71315,63 +73229,6 @@ func TestEnumWhatsAppSendTemplateCarouselCardsItemButtonsItemType(t *testing.T) 
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewWhatsAppSendTemplateCarouselCardsItemButtonsItemTypeFromString("url")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumWhatsAppSendTemplateHeaderType(t *testing.T) {
-	t.Run("NewFromString_text", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewWhatsAppSendTemplateHeaderTypeFromString("text")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, WhatsAppSendTemplateHeaderType("text"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_text_named_parameters", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewWhatsAppSendTemplateHeaderTypeFromString("text_named_parameters")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, WhatsAppSendTemplateHeaderType("text_named_parameters"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_image", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewWhatsAppSendTemplateHeaderTypeFromString("image")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, WhatsAppSendTemplateHeaderType("image"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_video", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewWhatsAppSendTemplateHeaderTypeFromString("video")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, WhatsAppSendTemplateHeaderType("video"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_document", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewWhatsAppSendTemplateHeaderTypeFromString("document")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, WhatsAppSendTemplateHeaderType("document"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_location", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewWhatsAppSendTemplateHeaderTypeFromString("location")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, WhatsAppSendTemplateHeaderType("location"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewWhatsAppSendTemplateHeaderTypeFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewWhatsAppSendTemplateHeaderTypeFromString("text")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -72767,6 +74624,29 @@ func TestExtraPropertiesCampaignStatusUpdatedWebhook(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *CampaignStatusUpdatedWebhook
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesCdrSearchErrorResponse(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &CdrSearchErrorResponse{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CdrSearchErrorResponse
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
@@ -74750,6 +76630,29 @@ func TestExtraPropertiesVoiceCampaignCreateRequest(t *testing.T) {
 	})
 }
 
+func TestExtraPropertiesVoiceCampaignErrorResponse(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &VoiceCampaignErrorResponse{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *VoiceCampaignErrorResponse
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
 func TestExtraPropertiesWebRtcToken(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -76153,10 +78056,10 @@ func TestExtraPropertiesWhatsAppSendTemplate(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesWhatsAppSendTemplateButton(t *testing.T) {
+func TestExtraPropertiesWhatsAppSendTemplateButtonCatalog(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &WhatsAppSendTemplateButton{}
+		obj := &WhatsAppSendTemplateButtonCatalog{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -76170,7 +78073,168 @@ func TestExtraPropertiesWhatsAppSendTemplateButton(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *WhatsAppSendTemplateButton
+		var obj *WhatsAppSendTemplateButtonCatalog
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesWhatsAppSendTemplateButtonCopyCode(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateButtonCopyCode{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonCopyCode
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesWhatsAppSendTemplateButtonFlow(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateButtonFlow{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonFlow
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesWhatsAppSendTemplateButtonMultiProduct(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateButtonMultiProduct{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonMultiProduct
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesWhatsAppSendTemplateButtonOrderDetails(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateButtonOrderDetails{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonOrderDetails
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesWhatsAppSendTemplateButtonQuickReply(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateButtonQuickReply{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonQuickReply
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesWhatsAppSendTemplateButtonURL(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateButtonURL{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonURL
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesWhatsAppSendTemplateButtonVoiceCall(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateButtonVoiceCall{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateButtonVoiceCall
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
@@ -76245,10 +78309,10 @@ func TestExtraPropertiesWhatsAppSendTemplateCarouselCardsItemButtonsItem(t *test
 	})
 }
 
-func TestExtraPropertiesWhatsAppSendTemplateHeader(t *testing.T) {
+func TestExtraPropertiesWhatsAppSendTemplateHeaderDocument(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &WhatsAppSendTemplateHeader{}
+		obj := &WhatsAppSendTemplateHeaderDocument{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -76262,7 +78326,122 @@ func TestExtraPropertiesWhatsAppSendTemplateHeader(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *WhatsAppSendTemplateHeader
+		var obj *WhatsAppSendTemplateHeaderDocument
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesWhatsAppSendTemplateHeaderImage(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateHeaderImage{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderImage
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesWhatsAppSendTemplateHeaderLocation(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateHeaderLocation{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderLocation
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesWhatsAppSendTemplateHeaderText(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateHeaderText{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderText
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesWhatsAppSendTemplateHeaderTextNamedParameters(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateHeaderTextNamedParameters{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderTextNamedParameters
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesWhatsAppSendTemplateHeaderVideo(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateHeaderVideo{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateHeaderVideo
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
