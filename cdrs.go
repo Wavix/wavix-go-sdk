@@ -78,7 +78,7 @@ type ListCdrsRequest struct {
 	UUID *string `json:"-" url:"uuid,omitempty"`
 	// Page number to retrieve. Default `1`.
 	Page *int `json:"-" url:"page,omitempty"`
-	// Number of records to return per page. Default `25`.
+	// Number of records to return per page. Default `100`.
 	PerPage *int `json:"-" url:"per_page,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -192,9 +192,9 @@ type ListAllCdrsRequest struct {
 	SipTrunk *string `json:"-" url:"sip_trunk,omitempty"`
 	// Filters CDRs by the unique call ID.
 	UUID *string `json:"-" url:"uuid,omitempty"`
-	// Page number to retrieve. Default `1`.
+	// Not used. The stream returns every matching call.
 	Page *int `json:"-" url:"page,omitempty"`
-	// Number of records to return per page. Default `25`.
+	// Not used. The stream returns every matching call.
 	PerPage *int `json:"-" url:"per_page,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -286,7 +286,8 @@ var (
 
 type CdrRetranscriptionRequest struct {
 	// The unique ID of the call.
-	CallID   string                 `json:"-" url:"-"`
+	CallID string `json:"-" url:"-"`
+	// When `language` is `null` or omitted, the call's own language is used when it has one; otherwise the platform auto-detects the language.
 	Language *TranscriptionLanguage `json:"language,omitempty" url:"-"`
 	// Webhook URL to receive status updates.
 	WebhookURL *string `json:"webhook_url,omitempty" url:"-"`

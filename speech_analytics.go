@@ -13,7 +13,7 @@ import (
 
 type CreateSpeechAnalyticsRequest struct {
 	File io.Reader `json:"-" url:"-"`
-	// URL that receives the POST callback when transcription completes.
+	// URL that receives the POST callback when transcription completes. Must be an `http` or `https` URL.
 	CallbackURL string `json:"callback_url" url:"-"`
 	// When `true`, generates conversation insights alongside the transcript.
 	Insights *bool `json:"insights,omitempty" url:"-"`
@@ -64,7 +64,7 @@ var (
 type SpeechAnalyticsRetranscribeRequest struct {
 	// The `request_id` of the transcription, returned when the file was uploaded.
 	RequestID string `json:"-" url:"-"`
-	// Callback URL for transcription status updates.
+	// Callback URL for transcription status updates. Must be an `http` or `https` URL.
 	CallbackURL string `json:"callback_url" url:"-"`
 	// Indicates whether to enable insights generation.
 	Insights *bool `json:"insights,omitempty" url:"-"`

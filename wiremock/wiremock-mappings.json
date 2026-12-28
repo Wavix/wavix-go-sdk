@@ -470,7 +470,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"items\": [\n    {\n      \"id\": 123,\n      \"number\": \"12565378257\",\n      \"activation_fee\": \"0.99\",\n      \"monthly_fee\": \"0.99\",\n      \"per_min\": \"0.01\",\n      \"city\": \"DETROIT, MI\",\n      \"state\": \"example\",\n      \"country\": \"United States\",\n      \"country_short_name\": \"US\",\n      \"destination\": [\n        {\n          \"id\": 1,\n          \"destination\": \"[did]@sipuri.com\",\n          \"priority\": 1,\n          \"transport\": 1,\n          \"trunk_id\": 23123,\n          \"srtp\": false,\n          \"trunk_label\": \"My trunk\"\n        }\n      ],\n      \"channels\": 24,\n      \"require_docs\": [\n        \"address\"\n      ],\n      \"documents\": [\n        {\n          \"id\": 423,\n          \"allow_replace\": false,\n          \"did_number\": \"12565378257\",\n          \"doc_content_type\": \"image/png\",\n          \"doc_file_name\": \"Copy of ID.png\",\n          \"doc_type\": \"id\",\n          \"status\": \"approved\"\n        }\n      ],\n      \"domestic_cli\": true,\n      \"free_min\": 123,\n      \"unlimited\": true,\n      \"label\": \"example\",\n      \"status\": \"example\",\n      \"seconds\": \"example\",\n      \"added\": \"2023-04-10T06:42:59Z\",\n      \"paid_until\": \"2023-12-07\",\n      \"sms_enabled\": false,\n      \"sms_relay_url\": \"https://your-website.com/webhook\",\n      \"cnam\": true,\n      \"call_recording_enabled\": true,\n      \"transcription_enabled\": true,\n      \"transcription_threshold\": 6,\n      \"call_status_url\": \"https://example.com\"\n    }\n  ],\n  \"doc_types\": [\n    {\n      \"id\": 2,\n      \"name\": \"address\",\n      \"title\": \"Proof of address\"\n    }\n  ],\n  \"pagination\": {\n    \"current_page\": 2,\n    \"per_page\": 25,\n    \"total\": 101,\n    \"total_pages\": 5\n  }\n}",
+        "body": "{\n  \"items\": [\n    {\n      \"id\": 123,\n      \"number\": \"12565378257\",\n      \"activation_fee\": \"0.99\",\n      \"monthly_fee\": \"0.99\",\n      \"per_min\": \"0.01\",\n      \"city\": \"DETROIT, MI\",\n      \"state\": \"example\",\n      \"country\": \"United States\",\n      \"country_short_name\": \"US\",\n      \"destination\": [\n        {\n          \"id\": 1,\n          \"destination\": \"[did]@sipuri.com\",\n          \"priority\": 1,\n          \"transport\": 1,\n          \"trunk_id\": 23123,\n          \"srtp\": false,\n          \"trunk_label\": \"My trunk\"\n        }\n      ],\n      \"channels\": 24,\n      \"require_docs\": [\n        \"address\"\n      ],\n      \"documents\": [\n        {\n          \"id\": 423,\n          \"allow_replace\": false,\n          \"did_number\": \"12565378257\",\n          \"doc_content_type\": \"image/png\",\n          \"doc_file_name\": \"Copy of ID.png\",\n          \"doc_type\": \"id\",\n          \"status\": \"approved\"\n        }\n      ],\n      \"domestic_cli\": true,\n      \"free_min\": 123,\n      \"unlimited\": true,\n      \"label\": \"example\",\n      \"status\": \"example\",\n      \"seconds\": \"example\",\n      \"added\": \"2023-04-10T06:42:59Z\",\n      \"paid_until\": \"2023-12-07T00:00:00Z\",\n      \"sms_enabled\": false,\n      \"sms_relay_url\": \"https://your-website.com/webhook\",\n      \"cnam\": true,\n      \"call_recording_enabled\": true,\n      \"transcription_enabled\": true,\n      \"transcription_threshold\": 6,\n      \"call_status_url\": \"https://example.com\"\n    }\n  ],\n  \"doc_types\": [\n    {\n      \"id\": 2,\n      \"name\": \"address\",\n      \"title\": \"Proof of address\"\n    }\n  ],\n  \"pagination\": {\n    \"current_page\": 2,\n    \"per_page\": 25,\n    \"total\": 101,\n    \"total_pages\": 5\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -538,7 +538,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"items\": [\n    {\n      \"id\": 123,\n      \"number\": \"12565378257\",\n      \"activation_fee\": \"0.99\",\n      \"monthly_fee\": \"0.99\",\n      \"per_min\": \"0.01\",\n      \"city\": \"DETROIT, MI\",\n      \"state\": \"state\",\n      \"country\": \"United States\",\n      \"country_short_name\": \"US\",\n      \"destination\": [\n        {\n          \"id\": 1,\n          \"destination\": \"[did]@sipuri.com\",\n          \"priority\": 1,\n          \"transport\": 1,\n          \"trunk_id\": 23123,\n          \"srtp\": false,\n          \"trunk_label\": \"My trunk\"\n        }\n      ],\n      \"channels\": 24,\n      \"require_docs\": [\n        \"address\"\n      ],\n      \"documents\": [\n        {\n          \"id\": 423,\n          \"allow_replace\": false,\n          \"did_number\": \"12565378257\",\n          \"doc_content_type\": \"image/png\",\n          \"doc_file_name\": \"Copy of ID.png\",\n          \"doc_type\": \"id\",\n          \"status\": \"approved\"\n        }\n      ],\n      \"domestic_cli\": true,\n      \"free_min\": 1,\n      \"unlimited\": true,\n      \"label\": \"label\",\n      \"status\": \"status\",\n      \"seconds\": \"seconds\",\n      \"added\": \"2023-04-10T06:42:59Z\",\n      \"paid_until\": \"2023-12-07\",\n      \"sms_enabled\": false,\n      \"sms_relay_url\": \"https://your-website.com/webhook\",\n      \"cnam\": true,\n      \"call_recording_enabled\": true,\n      \"transcription_enabled\": true,\n      \"transcription_threshold\": 6,\n      \"call_status_url\": \"https://example.com\"\n    }\n  ]\n}",
+        "body": "{\n  \"items\": [\n    {\n      \"id\": 123,\n      \"number\": \"12565378257\",\n      \"activation_fee\": \"0.99\",\n      \"monthly_fee\": \"0.99\",\n      \"per_min\": \"0.01\",\n      \"city\": \"DETROIT, MI\",\n      \"state\": \"state\",\n      \"country\": \"United States\",\n      \"country_short_name\": \"US\",\n      \"destination\": [\n        {\n          \"id\": 1,\n          \"destination\": \"[did]@sipuri.com\",\n          \"priority\": 1,\n          \"transport\": 1,\n          \"trunk_id\": 23123,\n          \"srtp\": false,\n          \"trunk_label\": \"My trunk\"\n        }\n      ],\n      \"channels\": 24,\n      \"require_docs\": [\n        \"address\"\n      ],\n      \"documents\": [\n        {\n          \"id\": 423,\n          \"allow_replace\": false,\n          \"did_number\": \"12565378257\",\n          \"doc_content_type\": \"image/png\",\n          \"doc_file_name\": \"Copy of ID.png\",\n          \"doc_type\": \"id\",\n          \"status\": \"approved\"\n        }\n      ],\n      \"domestic_cli\": true,\n      \"free_min\": 1,\n      \"unlimited\": true,\n      \"label\": \"label\",\n      \"status\": \"status\",\n      \"seconds\": \"seconds\",\n      \"added\": \"2023-04-10T06:42:59Z\",\n      \"paid_until\": \"2023-12-07T00:00:00Z\",\n      \"sms_enabled\": false,\n      \"sms_relay_url\": \"https://your-website.com/webhook\",\n      \"cnam\": true,\n      \"call_recording_enabled\": true,\n      \"transcription_enabled\": true,\n      \"transcription_threshold\": 6,\n      \"call_status_url\": \"https://example.com\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -574,7 +574,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"id\": 123,\n  \"number\": \"12565378257\",\n  \"activation_fee\": \"0.99\",\n  \"monthly_fee\": \"0.99\",\n  \"per_min\": \"0.01\",\n  \"city\": \"DETROIT, MI\",\n  \"state\": \"example\",\n  \"country\": \"United States\",\n  \"country_short_name\": \"US\",\n  \"destination\": [\n    {\n      \"id\": 1,\n      \"destination\": \"[did]@sipuri.com\",\n      \"priority\": 1,\n      \"transport\": 1,\n      \"trunk_id\": 23123,\n      \"srtp\": false,\n      \"trunk_label\": \"My trunk\"\n    }\n  ],\n  \"channels\": 24,\n  \"require_docs\": [\n    \"address\"\n  ],\n  \"documents\": [\n    {\n      \"id\": 423,\n      \"allow_replace\": false,\n      \"did_number\": \"12565378257\",\n      \"doc_content_type\": \"image/png\",\n      \"doc_file_name\": \"Copy of ID.png\",\n      \"doc_type\": \"id\",\n      \"status\": \"approved\"\n    }\n  ],\n  \"domestic_cli\": true,\n  \"free_min\": 123,\n  \"unlimited\": true,\n  \"label\": \"example\",\n  \"status\": \"example\",\n  \"seconds\": \"example\",\n  \"added\": \"2023-04-10T06:42:59Z\",\n  \"paid_until\": \"2023-12-07\",\n  \"sms_enabled\": false,\n  \"sms_relay_url\": \"https://your-website.com/webhook\",\n  \"cnam\": true,\n  \"call_recording_enabled\": true,\n  \"transcription_enabled\": true,\n  \"transcription_threshold\": 6,\n  \"call_status_url\": \"https://example.com\"\n}",
+        "body": "{\n  \"id\": 123,\n  \"number\": \"12565378257\",\n  \"activation_fee\": \"0.99\",\n  \"monthly_fee\": \"0.99\",\n  \"per_min\": \"0.01\",\n  \"city\": \"DETROIT, MI\",\n  \"state\": \"example\",\n  \"country\": \"United States\",\n  \"country_short_name\": \"US\",\n  \"destination\": [\n    {\n      \"id\": 1,\n      \"destination\": \"[did]@sipuri.com\",\n      \"priority\": 1,\n      \"transport\": 1,\n      \"trunk_id\": 23123,\n      \"srtp\": false,\n      \"trunk_label\": \"My trunk\"\n    }\n  ],\n  \"channels\": 24,\n  \"require_docs\": [\n    \"address\"\n  ],\n  \"documents\": [\n    {\n      \"id\": 423,\n      \"allow_replace\": false,\n      \"did_number\": \"12565378257\",\n      \"doc_content_type\": \"image/png\",\n      \"doc_file_name\": \"Copy of ID.png\",\n      \"doc_type\": \"id\",\n      \"status\": \"approved\"\n    }\n  ],\n  \"domestic_cli\": true,\n  \"free_min\": 123,\n  \"unlimited\": true,\n  \"label\": \"example\",\n  \"status\": \"example\",\n  \"seconds\": \"example\",\n  \"added\": \"2023-04-10T06:42:59Z\",\n  \"paid_until\": \"2023-12-07T00:00:00Z\",\n  \"sms_enabled\": false,\n  \"sms_relay_url\": \"https://your-website.com/webhook\",\n  \"cnam\": true,\n  \"call_recording_enabled\": true,\n  \"transcription_enabled\": true,\n  \"transcription_threshold\": 6,\n  \"call_status_url\": \"https://example.com\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -610,7 +610,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"id\": 123,\n  \"number\": \"12565378257\",\n  \"activation_fee\": \"0.99\",\n  \"monthly_fee\": \"0.99\",\n  \"per_min\": \"0.01\",\n  \"city\": \"DETROIT, MI\",\n  \"state\": \"state\",\n  \"country\": \"United States\",\n  \"country_short_name\": \"US\",\n  \"destination\": [\n    {\n      \"id\": 1,\n      \"destination\": \"[did]@sipuri.com\",\n      \"priority\": 1,\n      \"transport\": 1,\n      \"trunk_id\": 23123,\n      \"srtp\": false,\n      \"trunk_label\": \"My trunk\"\n    }\n  ],\n  \"channels\": 24,\n  \"require_docs\": [\n    \"address\"\n  ],\n  \"documents\": [\n    {\n      \"id\": 423,\n      \"allow_replace\": false,\n      \"did_number\": \"12565378257\",\n      \"doc_content_type\": \"image/png\",\n      \"doc_file_name\": \"Copy of ID.png\",\n      \"doc_type\": \"id\",\n      \"status\": \"approved\"\n    }\n  ],\n  \"domestic_cli\": true,\n  \"free_min\": 1,\n  \"unlimited\": true,\n  \"label\": \"label\",\n  \"status\": \"status\",\n  \"seconds\": \"seconds\",\n  \"added\": \"2023-04-10T06:42:59Z\",\n  \"paid_until\": \"2023-12-07\",\n  \"sms_enabled\": false,\n  \"sms_relay_url\": \"https://your-website.com/webhook\",\n  \"cnam\": true,\n  \"call_recording_enabled\": true,\n  \"transcription_enabled\": true,\n  \"transcription_threshold\": 6,\n  \"call_status_url\": \"https://example.com\"\n}",
+        "body": "{\n  \"id\": 123,\n  \"number\": \"12565378257\",\n  \"activation_fee\": \"0.99\",\n  \"monthly_fee\": \"0.99\",\n  \"per_min\": \"0.01\",\n  \"city\": \"DETROIT, MI\",\n  \"state\": \"state\",\n  \"country\": \"United States\",\n  \"country_short_name\": \"US\",\n  \"destination\": [\n    {\n      \"id\": 1,\n      \"destination\": \"[did]@sipuri.com\",\n      \"priority\": 1,\n      \"transport\": 1,\n      \"trunk_id\": 23123,\n      \"srtp\": false,\n      \"trunk_label\": \"My trunk\"\n    }\n  ],\n  \"channels\": 24,\n  \"require_docs\": [\n    \"address\"\n  ],\n  \"documents\": [\n    {\n      \"id\": 423,\n      \"allow_replace\": false,\n      \"did_number\": \"12565378257\",\n      \"doc_content_type\": \"image/png\",\n      \"doc_file_name\": \"Copy of ID.png\",\n      \"doc_type\": \"id\",\n      \"status\": \"approved\"\n    }\n  ],\n  \"domestic_cli\": true,\n  \"free_min\": 1,\n  \"unlimited\": true,\n  \"label\": \"label\",\n  \"status\": \"status\",\n  \"seconds\": \"seconds\",\n  \"added\": \"2023-04-10T06:42:59Z\",\n  \"paid_until\": \"2023-12-07T00:00:00Z\",\n  \"sms_enabled\": false,\n  \"sms_relay_url\": \"https://your-website.com/webhook\",\n  \"cnam\": true,\n  \"call_recording_enabled\": true,\n  \"transcription_enabled\": true,\n  \"transcription_threshold\": 6,\n  \"call_status_url\": \"https://example.com\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -869,7 +869,7 @@
             "equalTo": "1"
           },
           "per_page": {
-            "equalTo": "25"
+            "equalTo": "100"
           }
         }
       },
@@ -1069,7 +1069,7 @@
         }
       },
       "response": {
-        "status": 200,
+        "status": 201,
         "body": "{\n  \"file\": \"file.mp3\",\n  \"request_id\": \"e865ea07-25af-4fdd-876e-04b0d41d5ebd\",\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
@@ -2751,7 +2751,7 @@
             "equalTo": "2023-04-13"
           },
           "type": {
-            "equalTo": "outbound"
+            "equalTo": "inbound"
           },
           "from": {
             "equalTo": "15072429497"
@@ -2876,7 +2876,7 @@
             "equalTo": "2023-04-13T23:59:59"
           },
           "type": {
-            "equalTo": "outbound"
+            "equalTo": "inbound"
           },
           "from": {
             "equalTo": "15072429497"

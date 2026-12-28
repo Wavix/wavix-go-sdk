@@ -599,8 +599,8 @@ type SipTrunkResponse struct {
 	Name string `json:"name" url:"name"`
 	// Caller ID configured on the SIP trunk. Contains `null` if no Caller ID is set, or an empty string if multiple Caller IDs are allowed.
 	Callerid *string `json:"callerid,omitempty" url:"callerid,omitempty"`
-	// User-defined name of the SIP trunk
-	Label string `json:"label" url:"label"`
+	// User-defined name of the SIP trunk. `null` when the trunk has no name.
+	Label *string `json:"label,omitempty" url:"label,omitempty"`
 	// Indicates whether IP restriction must be enabled on the SIP trunk
 	IPRestrict *bool      `json:"ip_restrict,omitempty" url:"ip_restrict,omitempty"`
 	AllowedIps AllowedIPs `json:"allowed_ips" url:"allowed_ips"`
@@ -673,9 +673,9 @@ func (s *SipTrunkResponse) GetCallerid() *string {
 	return s.Callerid
 }
 
-func (s *SipTrunkResponse) GetLabel() string {
+func (s *SipTrunkResponse) GetLabel() *string {
 	if s == nil {
-		return ""
+		return nil
 	}
 	return s.Label
 }
@@ -871,7 +871,7 @@ func (s *SipTrunkResponse) SetCallerid(callerid *string) {
 
 // SetLabel sets the Label field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SipTrunkResponse) SetLabel(label string) {
+func (s *SipTrunkResponse) SetLabel(label *string) {
 	s.Label = label
 	s.require(sipTrunkResponseFieldLabel)
 }
@@ -1108,8 +1108,8 @@ type SipTrunkSummary struct {
 	Name string `json:"name" url:"name"`
 	// Caller ID associated with the SIP trunk. Contains `null` if no Caller ID is set, or an empty string if multiple Caller IDs are allowed.
 	Callerid *string `json:"callerid,omitempty" url:"callerid,omitempty"`
-	// User-defined name of the SIP trunk
-	Label string `json:"label" url:"label"`
+	// User-defined name of the SIP trunk. `null` when the trunk has no name.
+	Label *string `json:"label,omitempty" url:"label,omitempty"`
 	// SIP trunk authentication method. Can be either `Digest` or `IP auth`.
 	AuthMethod string `json:"auth_method" url:"auth_method"`
 	// For SIP trunks with IP-based authentication, contains the status of the IP authentication request.
@@ -1172,9 +1172,9 @@ func (s *SipTrunkSummary) GetCallerid() *string {
 	return s.Callerid
 }
 
-func (s *SipTrunkSummary) GetLabel() string {
+func (s *SipTrunkSummary) GetLabel() *string {
 	if s == nil {
-		return ""
+		return nil
 	}
 	return s.Label
 }
@@ -1307,7 +1307,7 @@ func (s *SipTrunkSummary) SetCallerid(callerid *string) {
 
 // SetLabel sets the Label field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SipTrunkSummary) SetLabel(label string) {
+func (s *SipTrunkSummary) SetLabel(label *string) {
 	s.Label = label
 	s.require(sipTrunkSummaryFieldLabel)
 }

@@ -943,7 +943,7 @@ func TestSettersMarkExplicitSubOrganizationResponse(t *testing.T) {
 func TestSettersSubOrganizationResponseDefaultDestinations(t *testing.T) {
 	t.Run("SetSmsEndpoint", func(t *testing.T) {
 		obj := &SubOrganizationResponseDefaultDestinations{}
-		var fernTestValueSmsEndpoint string
+		var fernTestValueSmsEndpoint *SubOrganizationResponseDefaultDestinationsSmsEndpoint
 		obj.SetSmsEndpoint(fernTestValueSmsEndpoint)
 		assert.Equal(t, fernTestValueSmsEndpoint, obj.SmsEndpoint)
 		assert.NotNil(t, obj.explicitFields)
@@ -951,7 +951,7 @@ func TestSettersSubOrganizationResponseDefaultDestinations(t *testing.T) {
 
 	t.Run("SetDlrEndpoint", func(t *testing.T) {
 		obj := &SubOrganizationResponseDefaultDestinations{}
-		var fernTestValueDlrEndpoint string
+		var fernTestValueDlrEndpoint *SubOrganizationResponseDefaultDestinationsDlrEndpoint
 		obj.SetDlrEndpoint(fernTestValueDlrEndpoint)
 		assert.Equal(t, fernTestValueDlrEndpoint, obj.DlrEndpoint)
 		assert.NotNil(t, obj.explicitFields)
@@ -964,11 +964,21 @@ func TestGettersSubOrganizationResponseDefaultDestinations(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SubOrganizationResponseDefaultDestinations{}
-		var expected string
+		var expected *SubOrganizationResponseDefaultDestinationsSmsEndpoint
 		obj.SmsEndpoint = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetSmsEndpoint(), "getter should return the property value")
+	})
+
+	t.Run("GetSmsEndpoint_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubOrganizationResponseDefaultDestinations{}
+		obj.SmsEndpoint = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSmsEndpoint(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetSmsEndpoint_NilReceiver", func(t *testing.T) {
@@ -987,11 +997,21 @@ func TestGettersSubOrganizationResponseDefaultDestinations(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SubOrganizationResponseDefaultDestinations{}
-		var expected string
+		var expected *SubOrganizationResponseDefaultDestinationsDlrEndpoint
 		obj.DlrEndpoint = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetDlrEndpoint(), "getter should return the property value")
+	})
+
+	t.Run("GetDlrEndpoint_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubOrganizationResponseDefaultDestinations{}
+		obj.DlrEndpoint = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDlrEndpoint(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetDlrEndpoint_NilReceiver", func(t *testing.T) {
@@ -1013,7 +1033,7 @@ func TestSettersMarkExplicitSubOrganizationResponseDefaultDestinations(t *testin
 		t.Parallel()
 		// Arrange
 		obj := &SubOrganizationResponseDefaultDestinations{}
-		var fernTestValueSmsEndpoint string
+		var fernTestValueSmsEndpoint *SubOrganizationResponseDefaultDestinationsSmsEndpoint
 
 		// Act
 		obj.SetSmsEndpoint(fernTestValueSmsEndpoint)
@@ -1044,7 +1064,7 @@ func TestSettersMarkExplicitSubOrganizationResponseDefaultDestinations(t *testin
 		t.Parallel()
 		// Arrange
 		obj := &SubOrganizationResponseDefaultDestinations{}
-		var fernTestValueDlrEndpoint string
+		var fernTestValueDlrEndpoint *SubOrganizationResponseDefaultDestinationsDlrEndpoint
 
 		// Act
 		obj.SetDlrEndpoint(fernTestValueDlrEndpoint)
@@ -1069,6 +1089,104 @@ func TestSettersMarkExplicitSubOrganizationResponseDefaultDestinations(t *testin
 
 		// Note: This does not explicitly assert the presence of a specific JSON field
 		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersSubOrganizationResponseDefaultDestinationsDlrEndpoint(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubOrganizationResponseDefaultDestinationsDlrEndpoint{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubOrganizationResponseDefaultDestinationsDlrEndpoint
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetSubOrganizationResponseDefaultDestinationsDlrEndpointOne", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubOrganizationResponseDefaultDestinationsDlrEndpoint{}
+		var expected SubOrganizationResponseDefaultDestinationsDlrEndpointOne
+		obj.SubOrganizationResponseDefaultDestinationsDlrEndpointOne = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSubOrganizationResponseDefaultDestinationsDlrEndpointOne(), "getter should return the property value")
+	})
+
+	t.Run("GetSubOrganizationResponseDefaultDestinationsDlrEndpointOne_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubOrganizationResponseDefaultDestinationsDlrEndpoint
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSubOrganizationResponseDefaultDestinationsDlrEndpointOne() // Should return zero value
+	})
+
+}
+
+func TestGettersSubOrganizationResponseDefaultDestinationsSmsEndpoint(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubOrganizationResponseDefaultDestinationsSmsEndpoint{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubOrganizationResponseDefaultDestinationsSmsEndpoint
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetSubOrganizationResponseDefaultDestinationsSmsEndpointOne", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubOrganizationResponseDefaultDestinationsSmsEndpoint{}
+		var expected SubOrganizationResponseDefaultDestinationsSmsEndpointOne
+		obj.SubOrganizationResponseDefaultDestinationsSmsEndpointOne = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSubOrganizationResponseDefaultDestinationsSmsEndpointOne(), "getter should return the property value")
+	})
+
+	t.Run("GetSubOrganizationResponseDefaultDestinationsSmsEndpointOne_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubOrganizationResponseDefaultDestinationsSmsEndpoint
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSubOrganizationResponseDefaultDestinationsSmsEndpointOne() // Should return zero value
 	})
 
 }
@@ -1601,7 +1719,7 @@ func TestSettersMarkExplicitSubOrganizationWithSecret(t *testing.T) {
 func TestSettersSubOrganizationWithSecretDefaultDestinations(t *testing.T) {
 	t.Run("SetSmsEndpoint", func(t *testing.T) {
 		obj := &SubOrganizationWithSecretDefaultDestinations{}
-		var fernTestValueSmsEndpoint string
+		var fernTestValueSmsEndpoint *SubOrganizationWithSecretDefaultDestinationsSmsEndpoint
 		obj.SetSmsEndpoint(fernTestValueSmsEndpoint)
 		assert.Equal(t, fernTestValueSmsEndpoint, obj.SmsEndpoint)
 		assert.NotNil(t, obj.explicitFields)
@@ -1609,7 +1727,7 @@ func TestSettersSubOrganizationWithSecretDefaultDestinations(t *testing.T) {
 
 	t.Run("SetDlrEndpoint", func(t *testing.T) {
 		obj := &SubOrganizationWithSecretDefaultDestinations{}
-		var fernTestValueDlrEndpoint string
+		var fernTestValueDlrEndpoint *SubOrganizationWithSecretDefaultDestinationsDlrEndpoint
 		obj.SetDlrEndpoint(fernTestValueDlrEndpoint)
 		assert.Equal(t, fernTestValueDlrEndpoint, obj.DlrEndpoint)
 		assert.NotNil(t, obj.explicitFields)
@@ -1622,11 +1740,21 @@ func TestGettersSubOrganizationWithSecretDefaultDestinations(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SubOrganizationWithSecretDefaultDestinations{}
-		var expected string
+		var expected *SubOrganizationWithSecretDefaultDestinationsSmsEndpoint
 		obj.SmsEndpoint = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetSmsEndpoint(), "getter should return the property value")
+	})
+
+	t.Run("GetSmsEndpoint_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubOrganizationWithSecretDefaultDestinations{}
+		obj.SmsEndpoint = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSmsEndpoint(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetSmsEndpoint_NilReceiver", func(t *testing.T) {
@@ -1645,11 +1773,21 @@ func TestGettersSubOrganizationWithSecretDefaultDestinations(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SubOrganizationWithSecretDefaultDestinations{}
-		var expected string
+		var expected *SubOrganizationWithSecretDefaultDestinationsDlrEndpoint
 		obj.DlrEndpoint = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetDlrEndpoint(), "getter should return the property value")
+	})
+
+	t.Run("GetDlrEndpoint_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubOrganizationWithSecretDefaultDestinations{}
+		obj.DlrEndpoint = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDlrEndpoint(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetDlrEndpoint_NilReceiver", func(t *testing.T) {
@@ -1671,7 +1809,7 @@ func TestSettersMarkExplicitSubOrganizationWithSecretDefaultDestinations(t *test
 		t.Parallel()
 		// Arrange
 		obj := &SubOrganizationWithSecretDefaultDestinations{}
-		var fernTestValueSmsEndpoint string
+		var fernTestValueSmsEndpoint *SubOrganizationWithSecretDefaultDestinationsSmsEndpoint
 
 		// Act
 		obj.SetSmsEndpoint(fernTestValueSmsEndpoint)
@@ -1702,7 +1840,7 @@ func TestSettersMarkExplicitSubOrganizationWithSecretDefaultDestinations(t *test
 		t.Parallel()
 		// Arrange
 		obj := &SubOrganizationWithSecretDefaultDestinations{}
-		var fernTestValueDlrEndpoint string
+		var fernTestValueDlrEndpoint *SubOrganizationWithSecretDefaultDestinationsDlrEndpoint
 
 		// Act
 		obj.SetDlrEndpoint(fernTestValueDlrEndpoint)
@@ -1727,6 +1865,104 @@ func TestSettersMarkExplicitSubOrganizationWithSecretDefaultDestinations(t *test
 
 		// Note: This does not explicitly assert the presence of a specific JSON field
 		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersSubOrganizationWithSecretDefaultDestinationsDlrEndpoint(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubOrganizationWithSecretDefaultDestinationsDlrEndpoint{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubOrganizationWithSecretDefaultDestinationsDlrEndpoint
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetSubOrganizationWithSecretDefaultDestinationsDlrEndpointOne", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubOrganizationWithSecretDefaultDestinationsDlrEndpoint{}
+		var expected SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne
+		obj.SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSubOrganizationWithSecretDefaultDestinationsDlrEndpointOne(), "getter should return the property value")
+	})
+
+	t.Run("GetSubOrganizationWithSecretDefaultDestinationsDlrEndpointOne_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubOrganizationWithSecretDefaultDestinationsDlrEndpoint
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSubOrganizationWithSecretDefaultDestinationsDlrEndpointOne() // Should return zero value
+	})
+
+}
+
+func TestGettersSubOrganizationWithSecretDefaultDestinationsSmsEndpoint(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubOrganizationWithSecretDefaultDestinationsSmsEndpoint{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubOrganizationWithSecretDefaultDestinationsSmsEndpoint
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetSubOrganizationWithSecretDefaultDestinationsSmsEndpointOne", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubOrganizationWithSecretDefaultDestinationsSmsEndpoint{}
+		var expected SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne
+		obj.SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSubOrganizationWithSecretDefaultDestinationsSmsEndpointOne(), "getter should return the property value")
+	})
+
+	t.Run("GetSubOrganizationWithSecretDefaultDestinationsSmsEndpointOne_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubOrganizationWithSecretDefaultDestinationsSmsEndpoint
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSubOrganizationWithSecretDefaultDestinationsSmsEndpointOne() // Should return zero value
 	})
 
 }
@@ -2600,6 +2836,50 @@ func TestEnumSubAccountsUpdateRequestStatus(t *testing.T) {
 	})
 }
 
+func TestEnumSubOrganizationResponseDefaultDestinationsDlrEndpointOne(t *testing.T) {
+	t.Run("NewFromString_empty_string", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubOrganizationResponseDefaultDestinationsDlrEndpointOneFromString("")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubOrganizationResponseDefaultDestinationsDlrEndpointOne(""), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSubOrganizationResponseDefaultDestinationsDlrEndpointOneFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSubOrganizationResponseDefaultDestinationsDlrEndpointOneFromString("")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumSubOrganizationResponseDefaultDestinationsSmsEndpointOne(t *testing.T) {
+	t.Run("NewFromString_empty_string", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubOrganizationResponseDefaultDestinationsSmsEndpointOneFromString("")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubOrganizationResponseDefaultDestinationsSmsEndpointOne(""), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSubOrganizationResponseDefaultDestinationsSmsEndpointOneFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSubOrganizationResponseDefaultDestinationsSmsEndpointOneFromString("")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumSubOrganizationResponseStatus(t *testing.T) {
 	t.Run("NewFromString_enabled", func(t *testing.T) {
 		t.Parallel()
@@ -2622,6 +2902,50 @@ func TestEnumSubOrganizationResponseStatus(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewSubOrganizationResponseStatusFromString("enabled")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumSubOrganizationWithSecretDefaultDestinationsDlrEndpointOne(t *testing.T) {
+	t.Run("NewFromString_empty_string", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubOrganizationWithSecretDefaultDestinationsDlrEndpointOneFromString("")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne(""), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSubOrganizationWithSecretDefaultDestinationsDlrEndpointOneFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSubOrganizationWithSecretDefaultDestinationsDlrEndpointOneFromString("")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumSubOrganizationWithSecretDefaultDestinationsSmsEndpointOne(t *testing.T) {
+	t.Run("NewFromString_empty_string", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubOrganizationWithSecretDefaultDestinationsSmsEndpointOneFromString("")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne(""), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSubOrganizationWithSecretDefaultDestinationsSmsEndpointOneFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSubOrganizationWithSecretDefaultDestinationsSmsEndpointOneFromString("")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

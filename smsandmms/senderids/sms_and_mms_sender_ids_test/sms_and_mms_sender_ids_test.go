@@ -118,6 +118,10 @@ func TestSmsAndMmsSenderIDsCreateWithWireMock(
 			"countries",
 		},
 		Usecase: smsandmms.SenderIDCreateRequestUsecaseTransactional,
+		Samples: []string{
+			"Sample message 1",
+			"Sample message 2",
+		},
 	}
 	_, invocationErr := client.SmsAndMms.SenderIDs.Create(
 		context.TODO(),

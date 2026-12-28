@@ -9,6 +9,11 @@ import (
 )
 
 var ErrorCodes internal.ErrorCodes = internal.ErrorCodes{
+	400: func(apiError *core.APIError) error {
+		return &v3.BadRequestError{
+			APIError: apiError,
+		}
+	},
 	401: func(apiError *core.APIError) error {
 		return &v3.UnauthorizedError{
 			APIError: apiError,
@@ -16,11 +21,6 @@ var ErrorCodes internal.ErrorCodes = internal.ErrorCodes{
 	},
 	403: func(apiError *core.APIError) error {
 		return &v3.ForbiddenError{
-			APIError: apiError,
-		}
-	},
-	400: func(apiError *core.APIError) error {
-		return &v3.BadRequestError{
 			APIError: apiError,
 		}
 	},

@@ -56,7 +56,7 @@ type ListMessagesRequest struct {
 	// Returns messages sent on or before this date, in `YYYY-MM-DD` format.
 	SentBefore *time.Time `json:"-" url:"sent_before,omitempty" format:"date"`
 	// Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
-	Type string `json:"-" url:"type"`
+	Type ListMessagesRequestType `json:"-" url:"type"`
 	// Filters by message sender. For `outbound` messages, the Sender ID used to send the message; for `inbound` messages, the originating phone number.
 	From *string `json:"-" url:"from,omitempty"`
 	// Filters by message recipient. For `outbound` messages, the destination phone number; for `inbound` messages, an SMS-enabled number on the Wavix platform.
@@ -99,7 +99,7 @@ func (l *ListMessagesRequest) SetSentBefore(sentBefore *time.Time) {
 
 // SetType sets the Type field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListMessagesRequest) SetType(type_ string) {
+func (l *ListMessagesRequest) SetType(type_ ListMessagesRequestType) {
 	l.Type = type_
 	l.require(listMessagesRequestFieldType)
 }
@@ -170,7 +170,7 @@ type ListAllMessagesRequest struct {
 	// Returns messages sent on or before this timestamp, in `YYYY-MM-DDTHH:MM:SS` format.
 	SentBefore *string `json:"-" url:"sent_before,omitempty"`
 	// Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
-	Type string `json:"-" url:"type"`
+	Type ListAllMessagesRequestType `json:"-" url:"type"`
 	// Filters by message sender. For `outbound` messages, the Sender ID used to send the message; for `inbound` messages, the originating phone number.
 	From *string `json:"-" url:"from,omitempty"`
 	// Filters by message recipient. For `outbound` messages, the destination phone number; for `inbound` messages, the SMS-enabled number that received the message.
@@ -209,7 +209,7 @@ func (l *ListAllMessagesRequest) SetSentBefore(sentBefore *string) {
 
 // SetType sets the Type field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListAllMessagesRequest) SetType(type_ string) {
+func (l *ListAllMessagesRequest) SetType(type_ ListAllMessagesRequestType) {
 	l.Type = type_
 	l.require(listAllMessagesRequestFieldType)
 }
@@ -367,6 +367,28 @@ func (l ListAllMessagesRequestMessageType) Ptr() *ListAllMessagesRequestMessageT
 	return &l
 }
 
+type ListAllMessagesRequestType string
+
+const (
+	ListAllMessagesRequestTypeInbound  ListAllMessagesRequestType = "inbound"
+	ListAllMessagesRequestTypeOutbound ListAllMessagesRequestType = "outbound"
+)
+
+func NewListAllMessagesRequestTypeFromString(s string) (ListAllMessagesRequestType, error) {
+	switch s {
+	case "inbound":
+		return ListAllMessagesRequestTypeInbound, nil
+	case "outbound":
+		return ListAllMessagesRequestTypeOutbound, nil
+	}
+	var t ListAllMessagesRequestType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListAllMessagesRequestType) Ptr() *ListAllMessagesRequestType {
+	return &l
+}
+
 type ListMessagesRequestMessageType string
 
 const (
@@ -386,5 +408,27 @@ func NewListMessagesRequestMessageTypeFromString(s string) (ListMessagesRequestM
 }
 
 func (l ListMessagesRequestMessageType) Ptr() *ListMessagesRequestMessageType {
+	return &l
+}
+
+type ListMessagesRequestType string
+
+const (
+	ListMessagesRequestTypeInbound  ListMessagesRequestType = "inbound"
+	ListMessagesRequestTypeOutbound ListMessagesRequestType = "outbound"
+)
+
+func NewListMessagesRequestTypeFromString(s string) (ListMessagesRequestType, error) {
+	switch s {
+	case "inbound":
+		return ListMessagesRequestTypeInbound, nil
+	case "outbound":
+		return ListMessagesRequestTypeOutbound, nil
+	}
+	var t ListMessagesRequestType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListMessagesRequestType) Ptr() *ListMessagesRequestType {
 	return &l
 }
